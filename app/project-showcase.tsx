@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { projects } from "./content";
 
-const INTERVAL = 5000;
+const INTERVAL = 3000;
 
 export default function ProjectShowcase({ startCompact = false }: { startCompact?: boolean }) {
   const [index, setIndex] = useState(0);
@@ -16,8 +16,19 @@ export default function ProjectShowcase({ startCompact = false }: { startCompact
   const [interacting, setInteracting] = useState(false);
   const section = useRef<HTMLElement>(null);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const pointerDown = useRef(false);
+  const lastPosition = useRef<Record<string, string>>({});
   const project = projects[index];
   const playing = !paused && !reduced && visible && pageVisible && !interacting;
+  const seats = projects.map((item, itemIndex) => {
+    const offset = (itemIndex - index + projects.length) % projects.length;
+    const position = offset === 0 ? "current" : offset === 1 ? "next" : "previous";
+    const quiet = lastPosition.current[item.slug] === "previous" && position === "next";
+    return { item, itemIndex, offset, position, quiet };
+  });
+  useEffect(() => {
+    lastPosition.current = Object.fromEntries(seats.map((seat) => [seat.item.slug, seat.position]));
+  });
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -27,7 +38,7 @@ export default function ProjectShowcase({ startCompact = false }: { startCompact
     visibility();
     media.addEventListener("change", preference);
     document.addEventListener("visibilitychange", visibility);
-    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0 });
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.28 });
     if (section.current) observer.observe(section.current);
     return () => {
       observer.disconnect();
@@ -57,8 +68,15 @@ export default function ProjectShowcase({ startCompact = false }: { startCompact
     }
   }
 
-  return <section ref={section} className="showcase wrap" aria-label="Carrusel de proyectos" aria-roledescription="carrusel" tabIndex={0}
-    onKeyDown={handleKeys} onFocusCapture={(event) => setInteracting(event.target.matches(":focus-visible"))}
+  return <section ref={section} className={`showcase wrap${playing ? " is-playing" : ""}`} style={{ "--beat": `${INTERVAL}ms` } as CSSProperties} aria-label="Carrusel de proyectos" aria-roledescription="carrusel" tabIndex={0}
+    onKeyDown={handleKeys}
+    onPointerDown={() => { pointerDown.current = true; }}
+    onPointerUp={() => { pointerDown.current = false; setInteracting(false); }}
+    onPointerCancel={() => { pointerDown.current = false; setInteracting(false); }}
+    onFocusCapture={(event) => {
+      if (pointerDown.current) return;
+      setInteracting(event.target instanceof Element && event.target.matches(":focus-visible"));
+    }}
     onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setInteracting(false); }}>
     <div className="showcase-controls">
       <div className="view-switch" role="group" aria-label="Formato de la vista previa">
@@ -66,9 +84,9 @@ export default function ProjectShowcase({ startCompact = false }: { startCompact
         <button type="button" aria-pressed={compact} onClick={() => setCompact(true)}>Celular</button>
       </div>
       <div className="showcase-arrows">
-        <button type="button" className="showcase-play" disabled={reduced} aria-label={paused ? "Reanudar carrusel automático" : "Pausar carrusel automático"}
+        <button type="button" className="showcase-play" disabled={reduced} data-state={paused || reduced ? "paused" : "playing"} aria-pressed={paused} aria-label={paused ? "Reanudar carrusel automático" : "Pausar carrusel automático"}
           onClick={() => { setPaused(!paused); setInteracting(false); }}>
-          <span aria-hidden="true">{paused ? "▷" : "Ⅱ"}</span><span className="play-label">{paused ? "Reproducir" : "Pausar"}</span>
+          <span className="play-mark" aria-hidden="true" />
         </button>
         <button type="button" aria-label="Proyecto anterior" onClick={() => move(-1)}>←</button>
         <button type="button" aria-label="Proyecto siguiente" onClick={() => move(1)}>→</button>
@@ -89,15 +107,14 @@ export default function ProjectShowcase({ startCompact = false }: { startCompact
         const y = event.changedTouches[0].clientY - start.y;
         if (Math.abs(x) > 45 && Math.abs(x) > Math.abs(y) * 1.4) move(x < 0 ? 1 : -1);
       }}>
-      {projects.map((item, itemIndex) => {
-        const offset = (itemIndex - index + projects.length) % projects.length;
-        const position = offset === 0 ? "current" : offset === 1 ? "next" : "previous";
-        return <div key={item.slug} className={`device-seat device-${position}`} aria-hidden={offset !== 0}
+      {seats.map(({ item, itemIndex, offset, position, quiet }) => {
+        const screen = item.slug === "coeli" ? { width: 441, height: 871 } : { width: 390, height: 844 };
+        return <div key={item.slug} className={`device-seat seat-${item.slug} device-${position}${quiet ? " device-quiet" : ""}`} aria-hidden={offset !== 0}
           role="group" aria-roledescription="diapositiva" aria-label={`${itemIndex + 1} de ${projects.length}: ${item.name}`}>
           <div className="device-frame">
             <img draggable={false} src={compact ? item.compact : (item.preview ?? item.cover)}
               alt={offset === 0 ? `${item.name}: ${compact ? item.compactLabel : "vista de escritorio"}` : ""}
-              width={compact ? 390 : 1440} height={compact ? 844 : 900} decoding="async" />
+              width={compact ? screen.width : 1440} height={compact ? screen.height : 900} decoding="async" />
           </div>
         </div>;
       })}
@@ -110,8 +127,8 @@ export default function ProjectShowcase({ startCompact = false }: { startCompact
       </div>
       <Link className="button dark" href={`/proyectos/${project.slug}/`}>Ver el caso <span className="sr-only">{project.name}</span><span aria-hidden="true">↗</span></Link>
     </div>
-    <div className="showcase-index" role="group" aria-label="Elegir proyecto">
-      {projects.map(({ slug, name }, item) => <button key={slug} type="button" aria-pressed={index === item} onClick={() => setIndex(item)}><span className="index-dot" aria-hidden="true" />{name}</button>)}
+    <div className="showcase-progress" role="group" aria-label="Elegir proyecto">
+      {projects.map(({ slug, name }, item) => <button key={slug} type="button" aria-pressed={index === item} aria-label={name} onClick={() => setIndex(item)}><span className="progress-track"><span className="progress-fill" /></span></button>)}
     </div>
   </section>;
 }

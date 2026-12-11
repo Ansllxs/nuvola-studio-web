@@ -3,6 +3,7 @@ import BrandLoader from "./brand-loader";
 import Contact from "./contact";
 import { Footer, Header } from "./chrome";
 import { services } from "./content";
+import Magnetic from "./magnetic";
 import PackageOptions from "./package-options";
 import ProjectShowcase from "./project-showcase";
 import ProjectWall from "./project-wall";
@@ -34,8 +35,8 @@ export default function Home() {
             <h1 id="hero-title"><span><b>Good design.</b></span><span><b>Better code.</b></span></h1>
             <p className="intro">Soy Angie. Diseño y desarrollo sitios web para que tu negocio se vea como es y tu gente encuentre lo que busca.</p>
             <div className="hero-actions">
-              <a className="button lime" href="#proyectos">Explorá los proyectos <span aria-hidden="true">↘</span></a>
-              <a href="/contacto/">Contame tu idea <span aria-hidden="true">↗</span></a>
+              <Magnetic><a className="button lime" href="#proyectos">Explorá los proyectos <span aria-hidden="true">↘</span></a></Magnetic>
+              <Magnetic><a href="/contacto/">Contame tu idea <span aria-hidden="true">↗</span></a></Magnetic>
             </div>
           </div>
           <div className="hero-art" aria-hidden="true">
@@ -72,7 +73,7 @@ export default function Home() {
 
       <section className="studio" id="estudio" tabIndex={-1}>
         <div className="wrap studio-grid">
-          <div className="studio-poster" aria-hidden="true"><div /><div /><div /></div>
+          <div className="studio-poster" aria-hidden="true"><div /><div /><div /><span className="studio-asterisk">*</span></div>
           <div className="studio-copy">
             <p className="eyebrow">El estudio</p>
             <h2>Diseño con criterio técnico<span>.</span></h2>
@@ -82,6 +83,11 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <div className="marquee" aria-hidden="true"><div className="marquee-shift"><div className="marquee-track">
+        <span>Good design. Better code. <i>*</i> design &amp; development <i>*</i>&nbsp;</span>
+        <span>Good design. Better code. <i>*</i> design &amp; development <i>*</i>&nbsp;</span>
+      </div></div></div>
 
       <Toolkit />
 

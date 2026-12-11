@@ -41,14 +41,18 @@ export default function PackageOptions() {
         </div>
       </article>)}
     </div>
-    <section id={panelId} className="package-details" hidden={!active} aria-labelledby={`${panelId}-title`}
+    <section id={panelId} className={`package-details${active ? ` package-details-${active.id}` : ""}`} hidden={!active} aria-labelledby={`${panelId}-title`}
       onKeyDown={(event) => { if (event.key === "Escape") { event.preventDefault(); close(); } }}>
       {active && <>
-        <div className="package-details-top"><p className="eyebrow">Conocé el alcance</p><button type="button" className="button small" onClick={close} aria-label={`Cerrar detalles de ${active.title}`}>Cerrar <span aria-hidden="true">×</span></button></div>
+        <div className="package-details-top"><p className="eyebrow">Paquete seleccionado</p><button type="button" className="button small" onClick={close} aria-label={`Cerrar detalles de ${active.title}`}>Cerrar <span aria-hidden="true">×</span></button></div>
         <h3 id={`${panelId}-title`} ref={title} tabIndex={-1}>{active.title}<span>{packagePrice(active.price)}</span></h3>
         <p className="package-details-intro">{active.description}</p>
+        <div className="package-deliverables">
+          <p className="eyebrow">Entregables</p>
+          <ul>{active.includes.map((include) => <li key={include}>{include}</li>)}</ul>
+        </div>
         <dl>{active.details.map((detail) => <div key={detail.title}><dt>{detail.title}</dt><dd>{detail.description}</dd></div>)}</dl>
-        <div className="package-details-footer"><p>Definimos los entregables, el plazo y el precio en la cotización. Dominio, hospedaje y servicios externos se acuerdan por separado según el proyecto.</p><Link className="button lime" href={`/contacto/?paquete=${active.id}`}>Conversemos de este paquete <span aria-hidden="true">↗</span></Link></div>
+        <div className="package-details-footer"><p>Definimos los entregables, el plazo y el precio en la cotización. Dominio, hospedaje y servicios externos se acuerdan por separado según el proyecto.</p><Link className="button dark" href={`/contacto/?paquete=${active.id}`}>Conversemos de este paquete <span aria-hidden="true">↗</span></Link></div>
       </>}
     </section>
   </>;
