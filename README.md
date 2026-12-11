@@ -20,12 +20,19 @@ npm run build
 
 La versión de producción queda en `out/`. Para verla en local podés ejecutar `python3 -m http.server 3000 --bind 127.0.0.1 --directory out`.
 
+## Páginas
+
+- `/proyectos/` contiene el carrusel y la galería.
+- `/proyectos/compacta/` abre el visor con el marco de celular seleccionado.
+- `/servicios/` reúne los servicios y paquetes.
+- `/contacto/` prepara el mensaje. Los enlaces de los paquetes llevan la selección al formulario.
+
 ## Contenido editable
 
 - `app/content.ts` tiene los casos, los paquetes, los precios y el canal de contacto.
 - Cada paquete muestra «Por cotización» con `price: null`. Para mostrar un monto preliminar, usá por ejemplo `price: { amount: 250000, currency: "CRC", draft: true }`. El monto del ejemplo es ilustrativo.
 - El contacto prepara el texto dentro del navegador. La persona lo puede copiar y abrir el DM. Confirmá el usuario propuesto de Instagram antes de publicar. Si configurás un correo, el formulario también puede preparar un borrador en la aplicación de correo.
-- Bioenergy usa mockups aprobados y COELI usa capturas de la portada y del flujo de reservas. El tercer espacio está marcado como pendiente.
+- Bioenergy usa mockups aprobados, COELI usa capturas del sitio y del flujo de reservas, y Morpho Adventures usa pantallas originales del prototipo de tours. La vista de celular enmarca las pantallas disponibles. El caso COELI incluye una captura móvil del flujo de reserva.
 - `app/styles.css` contiene los colores del manual y el movimiento. Las transiciones de scroll usan CSS nativo, con degradación al diseño estático y soporte para movimiento reducido.
 
 ## Referencias

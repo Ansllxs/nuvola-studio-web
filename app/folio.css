@@ -1,0 +1,85 @@
+.work {
+  padding-bottom: clamp(3.7rem, 8vw, 8rem);
+}
+
+.folio-frame > .section-heading {
+  padding-top: clamp(3.7rem, 8vw, 8rem);
+}
+
+.folio-sheet {
+  display: none;
+}
+
+@supports (animation-timeline: view()) and (animation-range: contain 0% contain 100%) {
+  @media (prefers-reduced-motion: no-preference) {
+    .folio-runway {
+      position: relative;
+      min-height: 245svh;
+      view-timeline: --folio block;
+      view-timeline-inset: 0;
+    }
+
+    .folio-anchor:target,
+    .folio-anchor {
+      position: absolute;
+      bottom: 100svh;
+      inset-inline-start: var(--gutter);
+      scroll-margin-top: 0;
+      outline: none;
+    }
+
+    .folio-frame {
+      position: sticky;
+      top: 0;
+      display: grid;
+      align-items: center;
+      isolation: isolate;
+      overflow: clip;
+      min-height: 100svh;
+      background: var(--cream);
+    }
+
+    .folio-frame > .section-heading {
+      padding-top: 4rem;
+      margin-bottom: 0;
+    }
+
+    .folio-sheet {
+      position: absolute;
+      inset: -1rem;
+      display: grid;
+      align-items: center;
+      padding: 4rem 1rem 0;
+      transform-origin: left top;
+      pointer-events: none;
+      animation: folio-fall linear both;
+      animation-timeline: --folio;
+    }
+
+    .folio-sheet > span {
+      display: block;
+      font-size: clamp(3.65rem, 12vw, 13rem);
+      font-weight: 700;
+      line-height: .9;
+      letter-spacing: -.075em;
+    }
+
+    .folio-violet {
+      background: var(--violet);
+      color: var(--cream);
+      animation-range: contain 10% contain 45%;
+    }
+
+    .folio-lime {
+      background: var(--lime);
+      color: var(--ink);
+      animation-range: contain 60% contain 95%;
+    }
+
+  }
+}
+
+@keyframes folio-fall {
+  from { transform: translateY(0) rotate(0deg); }
+  to { transform: translateY(200%) rotate(-10deg); }
+}

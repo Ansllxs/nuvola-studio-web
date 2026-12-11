@@ -1,3 +1,4 @@
+import SiteMenu from "./site-menu";
 import { studio } from "./content";
 
 export function Header() {
@@ -9,9 +10,12 @@ export function Header() {
           <img src="/media/principal-mono-positivo.svg" alt="nuvola studio — design & development" width="168" height="34" />
         </a>
         <nav aria-label="Navegación principal">
-          <a href="/#proyectos">Proyectos</a><a href="/#servicios">Servicios</a><a href="/#proceso">Proceso</a>
+          <a href="/proyectos/">Proyectos</a><a href="/servicios/">Servicios</a><a href="/contacto/">Contacto</a>
         </nav>
-        <a className="button small" href="/#contacto">Hablemos <span aria-hidden="true">↗</span></a>
+        <div className="header-actions">
+          <a className="button small header-contact" href="/contacto/">Hablemos <span aria-hidden="true">↗</span></a>
+          <SiteMenu />
+        </div>
       </div>
     </header>
   </>;

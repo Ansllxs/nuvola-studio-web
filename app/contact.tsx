@@ -3,22 +3,22 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { packages, studio } from "./content";
 
-export default function Contact() {
+export default function Contact({ dedicated = false }: { dedicated?: boolean }) {
+  const Title = dedicated ? "h1" : "h2";
   const [selection, setSelection] = useState("");
   const [brief, setBrief] = useState("");
   const [status, setStatus] = useState("");
 
   useEffect(() => {
-    function applyPackage(event: MouseEvent) {
-      const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>("[data-package]");
-      if (link) {
-        setSelection(link.dataset.package ?? "");
-        setBrief("");
-        setStatus("");
-      }
+    function readPackage() {
+      const id = new URLSearchParams(window.location.search).get("paquete");
+      setSelection(packages.find((item) => item.id === id)?.id ?? "");
+      setBrief("");
+      setStatus("");
     }
-    document.addEventListener("click", applyPackage);
-    return () => document.removeEventListener("click", applyPackage);
+    readPackage();
+    window.addEventListener("popstate", readPackage);
+    return () => window.removeEventListener("popstate", readPackage);
   }, []);
 
   function prepare(event: FormEvent<HTMLFormElement>) {
@@ -44,11 +44,11 @@ export default function Contact() {
     }
   }
 
-  return <section id="contacto" className="contact">
+  return <section id="contacto" tabIndex={-1} className="contact">
     <div className="wrap contact-grid">
       <div>
         <p className="eyebrow">Contacto · Costa Rica</p>
-        <h2>¿Armamos<br /> algo?</h2>
+        <Title>¿Armamos<br /> algo?</Title>
         <p>Contame qué querés que las personas puedan hacer cuando entren a tu web.</p>
         <a className="button" href={`https://www.instagram.com/${studio.instagram}/`}>Instagram <span aria-hidden="true">↗</span></a>
       </div>
