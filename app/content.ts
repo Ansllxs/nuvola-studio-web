@@ -1,3 +1,23 @@
+export const channels = {
+  whatsapp: {
+    name: "WhatsApp",
+    handle: "+506 8943-1125",
+    href: "https://wa.me/50689431125",
+  },
+  instagram: {
+    name: "Instagram",
+    handle: "@nuvolastudio.cr",
+    href: "https://www.instagram.com/nuvolastudio.cr/",
+  },
+  facebook: {
+    name: "Facebook",
+    handle: "Facebook",
+    href: "https://www.facebook.com/share/1ADx8eyg7p/?mibextid=wwXIfr",
+  },
+} as const;
+
+export type ChannelId = keyof typeof channels;
+
 export const studio = {
   instagram: "nuvolastudio.cr",
   email: "",

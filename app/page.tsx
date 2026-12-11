@@ -1,11 +1,12 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import BrandLoader from "./brand-loader";
 import Contact from "./contact";
 import { Footer, Header } from "./chrome";
 import { services } from "./content";
 import Magnetic from "./magnetic";
 import PackageOptions from "./package-options";
-import WorkMotion from "./work-motion";
+import ProjectShowcase from "./project-showcase";
 import Toolkit from "./toolkit";
 
 const questions = [
@@ -66,7 +67,7 @@ export default function Home() {
             </div>
           </div>
         </div>
-        <WorkMotion />
+        <ProjectShowcase />
       </section>
 
       <section className="studio" id="estudio" tabIndex={-1}>
@@ -132,7 +133,7 @@ export default function Home() {
         </div>
       </section>
 
-      <Contact />
+      <Suspense fallback={null}><Contact /></Suspense>
     </main>
     <Footer />
   </>;

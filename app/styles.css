@@ -1,6 +1,7 @@
 @import "./portfolio.css";
 @import "./folio.css";
 @import "./case.css";
+@import "./showcase.css";
 :root {
   --violet: #4938f5;
   --lime: #ddf568;
@@ -504,3 +505,53 @@ html:has(dialog[open]) { overflow: hidden; }
 @keyframes stroke-draw { from { stroke-dashoffset: 280; } to { stroke-dashoffset: 0; } }
 
 .case-gallery .step-frame img { width: auto; max-width: 100%; max-height: min(62vh, 34rem); height: auto; object-fit: contain; }
+
+.social-links { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.1rem; margin: 0; padding: 0; list-style: none; }
+.social-links a { display: inline-flex; align-items: center; gap: .45rem; color: inherit; text-decoration: none; }
+.social-links svg { width: 1.05rem; height: 1.05rem; flex: 0 0 auto; }
+.social-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.header-actions .social-links { gap: .15rem; }
+.header-actions .social-links a { width: 2.15rem; height: 2.15rem; justify-content: center; }
+.header-actions .social-links a:hover { background: var(--lime); text-decoration: none; }
+.contact .social-links { margin-top: .4rem; }
+.contact-box { position: relative; }
+.quote-anchor { position: absolute; z-index: 2; top: 1rem; right: 1rem; width: .7rem; height: .7rem; background: var(--violet); transform: rotate(45deg); }
+.quote-panel { view-transition-name: quote-panel; }
+.optional { font-weight: 450; color: #5c584f; }
+.field-error, .form-alert { margin: -.65rem 0 1rem; color: var(--violet); font-size: .92rem; }
+.form-alert { margin: 0 0 1rem; }
+.contact-box :is(input, select, textarea)[aria-invalid="true"] { outline: 2px solid var(--violet); outline-offset: 2px; }
+.channel-back { border: 0; background: none; padding: 0 0 .8rem; color: inherit; font: inherit; font-weight: 650; cursor: pointer; scroll-margin-top: 7.5rem; }
+.channel-title { margin: .35rem 0 .9rem; max-width: 16ch; font-size: clamp(1.7rem, 3vw, 2.6rem); line-height: 1.08; letter-spacing: -.04em; padding-block: .06em .12em; }
+.channel-list { display: grid; grid-template-columns: 1.2fr .8fr; gap: .55rem; align-items: start; margin-bottom: 1.2rem; }
+.channel { position: relative; display: grid; align-content: end; gap: .2rem; min-height: 8.5rem; padding: 1rem 1.1rem 1.05rem; color: var(--ink); text-decoration: none; }
+.channel svg { width: 1.45rem; height: 1.45rem; }
+.channel-name { font-size: clamp(1.25rem, 2vw, 1.7rem); font-weight: 700; letter-spacing: -.04em; line-height: 1.1; }
+.channel-handle { font: .72rem/1.4 var(--mono); letter-spacing: .03em; }
+.channel-gem { position: absolute; top: .9rem; right: .9rem; width: .65rem; height: .65rem; background: currentColor; transform: rotate(45deg); }
+.channel-whatsapp { grid-column: 1 / -1; min-height: 7.2rem; background: var(--lime); }
+.channel-instagram { background: var(--violet); color: var(--cream); }
+.channel-facebook { margin-top: 1.15rem; background: var(--pink); }
+.channel-panel .eyebrow { color: #5c584f; }
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(quote-panel) { animation: quote-mask-out .42s cubic-bezier(.77, 0, .18, 1) both; }
+  ::view-transition-new(quote-panel) { animation: quote-mask-in .62s cubic-bezier(.16, 1, .3, 1) both; }
+  .channel-panel { animation: channel-reveal .72s cubic-bezier(.16, 1, .3, 1) both; }
+  .channel-title { animation: channel-title .7s cubic-bezier(.16, 1, .3, 1) both; }
+  .channel { animation: channel-piece .65s cubic-bezier(.16, 1, .3, 1) both; }
+  .channel-instagram { animation-delay: .06s; }
+  .channel-facebook { animation-delay: .12s; }
+  .channel-gem, .channel svg, .quote-anchor { transition: transform .45s cubic-bezier(.16, 1, .3, 1); }
+  .channel:hover .channel-gem, .channel:focus-visible .channel-gem { transform: rotate(0deg) scale(1.35); }
+  .channel:hover svg, .channel:focus-visible svg { transform: rotate(-8deg) scale(1.06); }
+  .channel:hover { translate: 0 -.2rem; }
+}
+@keyframes quote-mask-out { to { clip-path: inset(0 0 100% 0); } }
+@keyframes quote-mask-in { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+@keyframes channel-reveal { from { clip-path: inset(12% 4% 18% 4%); } to { clip-path: inset(0); } }
+@keyframes channel-title { from { clip-path: inset(110% -.2em -.45em -.2em); transform: translateY(.35em); } to { clip-path: inset(-.4em -.2em -.55em -.2em); transform: none; } }
+@keyframes channel-piece { from { clip-path: inset(0 0 100% 0); transform: translateY(.6rem); } to { clip-path: inset(0); transform: none; } }
+@media (max-width: 680px) {
+  .channel-list { grid-template-columns: 1fr; }
+  .channel-facebook { margin-top: 0; }
+}

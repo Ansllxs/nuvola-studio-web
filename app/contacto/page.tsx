@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Footer, Header } from "../chrome";
 import Contact from "../contact";
 
@@ -5,6 +6,6 @@ export const metadata = { title: "Contacto", description: "Contale a Nuvola Stud
 
 export default function ContactPage() {
   return <><Header /><main id="contenido" className="inner-page contact-page" tabIndex={-1}>
-    <Contact dedicated />
+    <Suspense fallback={null}><Contact dedicated /></Suspense>
   </main><Footer /></>;
 }
