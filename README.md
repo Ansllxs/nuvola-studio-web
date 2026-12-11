@@ -32,7 +32,10 @@ La versión de producción queda en `out/`. Para verla en local podés ejecutar 
 - `app/content.ts` tiene los casos, los paquetes, los precios y el canal de contacto.
 - Cada paquete muestra «Por cotización» con `price: null`. Para mostrar un monto preliminar, usá por ejemplo `price: { amount: 250000, currency: "CRC", draft: true }`. El monto del ejemplo es ilustrativo.
 - El contacto prepara el texto dentro del navegador. La persona lo puede copiar y abrir el DM. Confirmá el usuario propuesto de Instagram antes de publicar. Si configurás un correo, el formulario también puede preparar un borrador en la aplicación de correo.
-- Bioenergy usa mockups aprobados, COELI usa capturas del sitio y del flujo de reservas, y Morpho Adventures usa pantallas originales del prototipo de tours. La vista de celular enmarca las pantallas disponibles. El caso COELI incluye una captura móvil del flujo de reserva.
+- Las galerías conservan los mockups aprobados de Bioenergy, las capturas de COELI y el prototipo original de Morpho. El visor usa capturas móviles reales de Bioenergy y Morpho (390 × 844), tomadas de sus proyectos locales, y la captura móvil existente del flujo de COELI. Las imágenes de celular se muestran completas, sin recortar la composición de escritorio.
+- El carrusel avanza cada 5 segundos, con pausa manual y suspensión mientras se usa con teclado, está fuera de pantalla o la pestaña está oculta. Respeta movimiento reducido. Flechas, selectores y deslizamiento táctil siguen disponibles.
+- Los paquetes comparten un panel de detalles en Inicio y Servicios. Su contenido y precio se editan en `app/content.ts`.
+- La navegación se contrae al bajar y vuelve a su tamaño original al regresar al inicio. Mantiene un espacio fijo para evitar saltos en el contenido.
 - `app/styles.css` contiene los colores del manual y el movimiento. Las transiciones de scroll usan CSS nativo, con degradación al diseño estático y soporte para movimiento reducido.
 
 ## Referencias

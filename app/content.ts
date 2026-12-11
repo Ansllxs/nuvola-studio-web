@@ -10,6 +10,7 @@ type Package = {
   title: string;
   description: string;
   includes: string[];
+  details: { title: string; description: string }[];
   price: Pricing;
 };
 
@@ -19,6 +20,12 @@ export const packages: Package[] = [
     title: "Landing page",
     description: "Una sola página para presentar una idea y llevar a la gente a una acción concreta.",
     includes: ["Una página adaptada a celular", "Diseño y desarrollo", "Llamada a la acción"],
+    details: [
+      { title: "Una página con un objetivo claro", description: "Organizamos lo que ofrecés, para quién es y cuál es el siguiente paso en un solo recorrido." },
+      { title: "Diseño para tu marca", description: "Definimos la jerarquía, la tipografía y el uso de tus colores antes de llevar la propuesta al navegador." },
+      { title: "Celular y escritorio", description: "Adaptamos la composición y los controles a distintos tamaños de pantalla." },
+      { title: "Una acción principal", description: "Conectamos la página con el canal de contacto o destino que acordemos para tu proyecto." },
+    ],
     price: null,
   },
   {
@@ -26,6 +33,12 @@ export const packages: Package[] = [
     title: "Sitio web",
     description: "Un espacio propio para contar qué hacés, mostrar tu trabajo y recibir consultas.",
     includes: ["Arquitectura de contenido", "Varias páginas a medida", "Metadatos para buscadores"],
+    details: [
+      { title: "Un mapa para el contenido", description: "Definimos qué información necesita su propia página y cómo se conectan las secciones." },
+      { title: "Páginas con identidad propia", description: "Diseñamos las pantallas acordadas con un lenguaje visual consistente y contenido pensado para cada una." },
+      { title: "Navegación en distintos dispositivos", description: "Cuidamos el menú, la lectura y los enlaces tanto en celular como en escritorio." },
+      { title: "Presentación en buscadores", description: "Preparamos títulos y descripciones para las páginas incluidas en el alcance." },
+    ],
     price: null,
   },
   {
@@ -33,6 +46,12 @@ export const packages: Package[] = [
     title: "Web a medida",
     description: "Un sitio con funciones específicas para facilitar algo que hoy hacés por aparte.",
     includes: ["Flujos personalizados", "Integraciones según alcance", "Pruebas del flujo principal"],
+    details: [
+      { title: "Una función que resuelva una tarea", description: "Partimos de lo que necesitás facilitar: una reserva, un catálogo, una consulta u otro recorrido." },
+      { title: "El recorrido antes del código", description: "Definimos las pantallas, las acciones y los estados necesarios para completar esa tarea." },
+      { title: "Integraciones acordadas", description: "Revisamos qué herramientas necesita conectar el sitio y delimitamos cada integración en la cotización." },
+      { title: "Pruebas del flujo principal", description: "Verificamos el recorrido y sus respuestas en los escenarios definidos para el proyecto." },
+    ],
     price: null,
   },
 ];
@@ -53,8 +72,9 @@ export const projects = [
     description: "Una propuesta web para presentar soluciones energéticas y darle espacio a los casos de la empresa.",
     detail: "El diseño organiza la oferta por tipo de solución y conecta la portada con páginas de empresa y casos. La galería muestra las composiciones aprobadas.",
     cover: "/media/Bioenergy-aprobado-Home.webp",
-    compact: "/media/Bioenergy-aprobado-Home.webp",
-    compactLabel: "Mockup aprobado en marco compacto",
+    preview: "/media/Bioenergy-aprobado-Home.webp",
+    compact: "/media/bioenergy-mobile.webp",
+    compactLabel: "Portada del sitio en celular",
     gallery: [
       { file: "Bioenergy-aprobado-Home.webp", label: "Portada", note: "La portada organiza la oferta por tipo de solución.", width: 420, height: 831 },
       { file: "Bioenergy-aprobado-About.webp", label: "Nosotros", note: "Desde la portada se sigue hacia la página de la empresa.", width: 420, height: 710 },
@@ -70,6 +90,7 @@ export const projects = [
     description: "Un sitio para conocer la barbería y reservar una cita desde la portada.",
     detail: "El flujo de reserva guía a la persona desde la selección del servicio hasta la elección de fecha y hora y la confirmación de datos.",
     cover: "/media/coeli-cover.webp",
+    preview: "/media/coeli-cover.webp",
     compact: "/media/coeli-mobile.webp",
     compactLabel: "Captura del flujo de reserva en celular",
     gallery: [
@@ -88,8 +109,9 @@ export const projects = [
     description: "Un prototipo web para descubrir tours y filtrar experiencias por tipo de actividad.",
     detail: "El prototipo conecta una portada visual con el catálogo de tours. El filtro permite acotar las opciones según la actividad que la persona quiere hacer.",
     cover: "/media/morpho-home.webp",
-    compact: "/media/morpho-home.webp",
-    compactLabel: "Portada del prototipo en marco compacto",
+    preview: "/media/morpho-desktop.webp",
+    compact: "/media/morpho-mobile.webp",
+    compactLabel: "Portada del sitio en celular",
     gallery: [
       { file: "morpho-home.webp", label: "Portada del prototipo", note: "La portada introduce el destino y permite seguir al catálogo.", width: 1280, height: 1713 },
       { file: "morpho-tours.webp", label: "Catálogo de tours", note: "El catálogo presenta las experiencias disponibles en el prototipo.", width: 1280, height: 3451 },

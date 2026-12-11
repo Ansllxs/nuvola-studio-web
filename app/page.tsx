@@ -2,7 +2,8 @@ import Link from "next/link";
 import BrandLoader from "./brand-loader";
 import Contact from "./contact";
 import { Footer, Header } from "./chrome";
-import { packagePrice, packages, services } from "./content";
+import { services } from "./content";
+import PackageOptions from "./package-options";
 import ProjectShowcase from "./project-showcase";
 import ProjectWall from "./project-wall";
 import Toolkit from "./toolkit";
@@ -98,15 +99,7 @@ export default function Home() {
           <div><p className="eyebrow">Paquetes</p><h2>¿Qué necesitás<span>?</span></h2></div>
           <p>Elegí un punto de partida. El precio se define según las páginas, el contenido y las funciones que necesités.</p>
         </div>
-        <div className="package-grid">
-          {packages.map((item) => <article key={item.id} className={`package package-${item.id}`}>
-            <div className="package-symbol" aria-hidden="true"><i /><i /><i /></div>
-            <p className="eyebrow">{packagePrice(item.price)}</p>
-            <h3>{item.title}</h3><p>{item.description}</p>
-            <ul>{item.includes.map((include) => <li key={include}>{include}</li>)}</ul>
-            <a className="button" href={`/contacto/?paquete=${item.id}`}>Cotizar <span className="sr-only">{item.title}</span><span aria-hidden="true">↗</span></a>
-          </article>)}
-        </div>
+        <PackageOptions />
       </section>
 
       <section id="proceso" className="process" tabIndex={-1}>
