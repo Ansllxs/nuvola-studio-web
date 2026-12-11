@@ -5,8 +5,7 @@ import { Footer, Header } from "./chrome";
 import { services } from "./content";
 import Magnetic from "./magnetic";
 import PackageOptions from "./package-options";
-import ProjectShowcase from "./project-showcase";
-import ProjectWall from "./project-wall";
+import WorkMotion from "./work-motion";
 import Toolkit from "./toolkit";
 
 const questions = [
@@ -39,7 +38,7 @@ export default function Home() {
               <Magnetic><a href="/contacto/">Contame tu idea <span aria-hidden="true">↗</span></a></Magnetic>
             </div>
           </div>
-          <div className="hero-art" aria-hidden="true">
+          <div className="hero-art hero-drift" aria-hidden="true">
             <div className="artwork">
               <div className="poster-grid" />
               <span className="art-corner corner-top">+</span><span className="art-corner corner-bottom">+</span>
@@ -67,16 +66,19 @@ export default function Home() {
             </div>
           </div>
         </div>
-        <ProjectShowcase />
-        <ProjectWall />
+        <WorkMotion />
       </section>
 
       <section className="studio" id="estudio" tabIndex={-1}>
+        <p className="studio-spine" aria-hidden="true">design &amp; development</p>
         <div className="wrap studio-grid">
-          <div className="studio-poster" aria-hidden="true"><div /><div /><div /><span className="studio-asterisk">*</span></div>
+          <div className="studio-poster" aria-hidden="true">
+            <div /><div /><div /><span className="studio-asterisk">*</span>
+            <svg className="draw-star" viewBox="0 0 80 80"><path d="M40 6 L47 33 L74 40 L47 47 L40 74 L33 47 L6 40 L33 33 Z" /></svg>
+          </div>
           <div className="studio-copy">
             <p className="eyebrow">El estudio</p>
-            <h2>Diseño con criterio técnico<span>.</span></h2>
+            <h2 className="kinetic-title"><span>Diseño</span> <span>con</span> <span>criterio</span> <span>técnico</span><span>.</span></h2>
             <p>Soy Angie, ingeniera de software y la persona detrás de Nuvola Studio. Trabajo el diseño y el desarrollo en el mismo proceso, desde lo que alguien ve en la primera pantalla hasta lo que pasa cuando hace clic.</p>
             <p>Podemos partir de una idea, mejorar un sitio que ya existe o llevar al navegador una tarea como pedir una cotización, explorar un catálogo o reservar una cita.</p>
             <a className="button dark" href="/servicios/">Conocé los servicios <span aria-hidden="true">↘</span></a>
@@ -112,7 +114,7 @@ export default function Home() {
         <div className="wrap process-grid">
           <div className="process-intro"><p className="eyebrow">Proceso</p><h2>Del boceto al navegador<span>.</span></h2></div>
           <ol>{process.map(([title, description], index) =>
-            <li key={title}><span className="number" aria-hidden="true">0{index + 1}</span><div><h3>{title}</h3><p>{description}</p></div></li>
+            <li key={title}><span className="number" aria-hidden="true">0{index + 1}</span><span className="process-gem" aria-hidden="true" /><div><h3>{title}</h3><p>{description}</p></div></li>
           )}</ol>
         </div>
       </section>

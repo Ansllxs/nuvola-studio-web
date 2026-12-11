@@ -10,6 +10,9 @@ export default function PackageOptions() {
   const title = useRef<HTMLHeadingElement>(null);
   const trigger = useRef<HTMLButtonElement | null>(null);
   const active = packages.find((item) => item.id === selected);
+  const [shown, setShown] = useState(active);
+  if (active && active !== shown) setShown(active);
+  const panel = shown;
 
   useEffect(() => {
     if (!selected) return;
@@ -41,19 +44,21 @@ export default function PackageOptions() {
         </div>
       </article>)}
     </div>
-    <section id={panelId} className={`package-details${active ? ` package-details-${active.id}` : ""}`} hidden={!active} aria-labelledby={`${panelId}-title`}
+    <section id={panelId} className={`package-details${active ? ` is-open package-details-${active.id}` : ""}`} aria-labelledby={`${panelId}-title`} inert={active ? undefined : true} aria-hidden={!active}
       onKeyDown={(event) => { if (event.key === "Escape") { event.preventDefault(); close(); } }}>
-      {active && <>
-        <div className="package-details-top"><p className="eyebrow">Paquete seleccionado</p><button type="button" className="button small" onClick={close} aria-label={`Cerrar detalles de ${active.title}`}>Cerrar <span aria-hidden="true">×</span></button></div>
-        <h3 id={`${panelId}-title`} ref={title} tabIndex={-1}>{active.title}<span>{packagePrice(active.price)}</span></h3>
-        <p className="package-details-intro">{active.description}</p>
+      <div className="package-details-clip">
+      {panel && <div key={panel.id} className="package-details-body">
+        <div className="package-details-top"><p className="eyebrow">Paquete seleccionado</p><button type="button" className="button small" onClick={close} aria-label={`Cerrar detalles de ${panel.title}`}>Cerrar <span aria-hidden="true">×</span></button></div>
+        <h3 id={`${panelId}-title`} ref={title} tabIndex={-1}>{panel.title}<span>{packagePrice(panel.price)}</span></h3>
+        <p className="package-details-intro">{panel.description}</p>
         <div className="package-deliverables">
           <p className="eyebrow">Entregables</p>
-          <ul>{active.includes.map((include) => <li key={include}>{include}</li>)}</ul>
+          <ul>{panel.includes.map((include) => <li key={include}>{include}</li>)}</ul>
         </div>
-        <dl>{active.details.map((detail) => <div key={detail.title}><dt>{detail.title}</dt><dd>{detail.description}</dd></div>)}</dl>
-        <div className="package-details-footer"><p>Definimos los entregables, el plazo y el precio en la cotización. Dominio, hospedaje y servicios externos se acuerdan por separado según el proyecto.</p><Link className="button dark" href={`/contacto/?paquete=${active.id}`}>Conversemos de este paquete <span aria-hidden="true">↗</span></Link></div>
-      </>}
+        <dl>{panel.details.map((detail) => <div key={detail.title}><dt>{detail.title}</dt><dd>{detail.description}</dd></div>)}</dl>
+        <div className="package-details-footer"><p>Definimos los entregables, el plazo y el precio en la cotización. Dominio, hospedaje y servicios externos se acuerdan por separado según el proyecto.</p><Link className="button dark" href={`/contacto/?paquete=${panel.id}`}>Conversemos de este paquete <span aria-hidden="true">↗</span></Link></div>
+      </div>}
+      </div>
     </section>
   </>;
 }

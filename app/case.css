@@ -1,0 +1,35 @@
+.case-index { margin-bottom: .7rem; font: .72rem/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.case-hero h1 { max-width: 12ch; }
+.case-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; max-width: 40rem; margin: 0 0 1.2rem; }
+.case-meta div { min-width: 0; }
+.case-meta dt { font: .68rem/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; opacity: .7; }
+.case-meta dd { margin: .2rem 0 0; font-weight: 650; }
+.case-description, .case-split p, .case-caption { max-width: 46ch; }
+.case-description { font-size: clamp(1.02rem, 1.4vw, 1.2rem); }
+.case-block { padding-block: clamp(2.2rem, 4.5vw, 4rem); }
+.case-block h2 { max-width: 16ch; margin-bottom: 1rem; font-size: clamp(2rem, 4vw, 3.4rem); }
+.case-split { display: grid; grid-template-columns: minmax(8rem, .4fr) minmax(0, 1fr); gap: 1rem 2rem; align-items: start; }
+.case-experience { background: color-mix(in srgb, var(--ink) 4%, var(--cream)); }
+.case-experience h2 { margin-bottom: 1.4rem; }
+.case-caption { margin-top: 1rem; font: .72rem/1.45 var(--mono); letter-spacing: .04em; text-transform: uppercase; }
+.case-features { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.5rem; margin: 0; padding: 0; }
+.case-features .step { padding-top: 1rem; border-top: 1px solid var(--line); }
+.case-features h3 { margin-bottom: .4rem; font-size: clamp(1.25rem, 2vw, 1.7rem); }
+.case-gallery { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; align-items: start; }
+.case-gallery .step-frame { display: grid; place-items: center; min-height: 0; padding: .5rem; background: #efece4; }
+.case-gallery img { width: auto; max-width: 100%; max-height: min(62vh, 34rem); height: auto; object-fit: contain; }
+.case-gallery p { margin-top: .55rem; font: .72rem/1.4 var(--mono); letter-spacing: .04em; text-transform: uppercase; }
+.case-next { padding-block: clamp(2.4rem, 6vw, 5rem); background: var(--ink); color: var(--cream); }
+.case-next-link { display: inline-block; margin: .3rem 0 1.2rem; font-size: clamp(2.2rem, 5vw, 4.2rem); font-weight: 700; letter-spacing: -.05em; line-height: 1.05; text-decoration: none; }
+.case-next .back { color: var(--lime); }
+.case-overview.bioenergy { background: var(--lime); }
+.case-overview.coeli { background: var(--orange); }
+.case-overview.morpho { background: var(--pink); }
+
+@media (max-width: 800px) {
+  .case-meta, .case-split, .case-features, .case-gallery { grid-template-columns: 1fr; }
+  .case-gallery { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .case-gallery { grid-template-columns: 1fr; }
+}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import RouteCurtain from "./route-curtain";
 import "./styles.css";
 
 export const metadata: Metadata = {
@@ -9,5 +10,5 @@ export const metadata: Metadata = {
 };
 
 export default function Layout({ children }: { children: ReactNode }) {
-  return <html lang="es-CR"><body>{children}</body></html>;
+  return <html lang="es-CR"><body><RouteCurtain>{children}</RouteCurtain></body></html>;
 }

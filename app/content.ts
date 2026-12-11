@@ -1,5 +1,5 @@
 export const studio = {
-  instagram: "nuvola.studio",
+  instagram: "nuvolastudio.cr",
   email: "",
 };
 
@@ -66,6 +66,9 @@ export const projects = [
   {
     slug: "bioenergy",
     name: "Bioenergy Solutions",
+    category: "Diseño web",
+    service: "Diseño",
+    status: "Mockups aprobados",
     kind: "Diseño web · Mockups aprobados",
     practice: "Qué se diseñó",
     walkTitle: "De la portada a los casos",
@@ -84,6 +87,9 @@ export const projects = [
   {
     slug: "coeli",
     name: "COELI Barber Club",
+    category: "Desarrollo web",
+    service: "Desarrollo",
+    status: "Reservas en línea",
     kind: "Desarrollo web · Reservas en línea",
     practice: "Qué se desarrolló",
     walkTitle: "De la portada a la cita",
@@ -103,6 +109,9 @@ export const projects = [
   {
     slug: "morpho",
     name: "Morpho Adventures",
+    category: "Diseño web",
+    service: "Diseño",
+    status: "Prototipo",
     kind: "Diseño web · Prototipo",
     practice: "Qué se diseñó",
     walkTitle: "De la portada al tour",

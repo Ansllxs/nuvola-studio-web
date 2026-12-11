@@ -40,7 +40,7 @@
     }
 
     .folio-frame > .section-heading {
-      padding-top: 4rem;
+      padding-top: calc(108px + 1.25rem);
       margin-bottom: 0;
     }
 
@@ -60,8 +60,9 @@
       display: block;
       font-size: clamp(3.65rem, 12vw, 13rem);
       font-weight: 700;
-      line-height: .9;
+      line-height: 1.02;
       letter-spacing: -.075em;
+      padding-block: .06em .12em;
     }
 
     .folio-violet {
@@ -76,6 +77,12 @@
       animation-range: contain 60% contain 95%;
     }
 
+  }
+}
+
+@media (max-width: 760px) {
+  @supports (animation-timeline: view()) and (animation-range: contain 0% contain 100%) {
+    .folio-frame > .section-heading { padding-top: calc(76px + 1rem); }
   }
 }
 

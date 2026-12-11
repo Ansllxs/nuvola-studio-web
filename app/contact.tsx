@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import { packages, studio } from "./content";
+import Magnetic from "./magnetic";
 
 export default function Contact({ dedicated = false }: { dedicated?: boolean }) {
   const Title = dedicated ? "h1" : "h2";
@@ -48,9 +49,10 @@ export default function Contact({ dedicated = false }: { dedicated?: boolean }) 
     <div className="wrap contact-grid">
       <div>
         <p className="eyebrow">Contacto · Costa Rica</p>
-        <Title>¿Armamos<br /> algo?</Title>
+        <Title className="contact-title"><span><b>¿Armamos</b></span><span><b>algo?</b></span></Title>
+        <svg className="contact-star" viewBox="0 0 80 80" aria-hidden="true"><path d="M40 6 L47 33 L74 40 L47 47 L40 74 L33 47 L6 40 L33 33 Z" /></svg>
         <p>Contame qué querés que las personas puedan hacer cuando entren a tu web.</p>
-        <a className="button" href={`https://www.instagram.com/${studio.instagram}/`}>Instagram <span aria-hidden="true">↗</span></a>
+        <Magnetic><a className="button" href={`https://www.instagram.com/${studio.instagram}/`} target="_blank" rel="noopener noreferrer">@{studio.instagram} <span aria-hidden="true">↗</span></a></Magnetic>
       </div>
       <div className="contact-box">
         <form onSubmit={prepare} onChange={() => { setBrief(""); setStatus(""); }}>
@@ -63,7 +65,7 @@ export default function Contact({ dedicated = false }: { dedicated?: boolean }) 
           </select>
           <label htmlFor="idea">Contame sobre tu proyecto</label>
           <textarea id="idea" name="idea" rows={3} required maxLength={1500} />
-          <button className="button dark" type="submit">Preparar mensaje <span aria-hidden="true">↗</span></button>
+          <Magnetic><button className="button dark" type="submit">Preparar mensaje <span aria-hidden="true">↗</span></button></Magnetic>
         </form>
         {brief && <div className="brief">
           <label htmlFor="brief">Tu mensaje</label>
@@ -72,7 +74,7 @@ export default function Contact({ dedicated = false }: { dedicated?: boolean }) 
             <button className="button" type="button" onClick={copy}>Copiar mensaje</button>
             <a className="button" href={studio.email
               ? `mailto:${studio.email}?subject=Proyecto%20web&body=${encodeURIComponent(brief)}`
-              : `https://ig.me/m/${studio.instagram}`}>{studio.email ? "Abrir correo" : "Abrir DM"} <span aria-hidden="true">↗</span></a>
+              : `https://ig.me/m/${studio.instagram}`} {...(studio.email ? {} : { target: "_blank", rel: "noopener noreferrer" })}>{studio.email ? "Abrir correo" : "Abrir DM"} <span aria-hidden="true">↗</span></a>
           </div>
         </div>}
         <p className="status" role="status">{status}</p>
