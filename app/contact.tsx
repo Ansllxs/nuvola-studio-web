@@ -3,7 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { flushSync } from "react-dom";
-import { channels, packages, services, type ChannelId } from "./content";
+import { channels, packages, type ChannelId } from "./content";
 import Magnetic from "./magnetic";
 import { ChannelMark, SocialLinks } from "./marks";
 import { buildQuoteMessage, whatsappQuoteHref, type QuoteInput } from "./quote";
@@ -12,13 +12,13 @@ type Step = "form" | "channel";
 type Field = "name" | "business" | "service" | "idea";
 type Errors = Partial<Record<Field, string>>;
 
-const empty: QuoteInput = { name: "", business: "", service: "", packageTitle: "", idea: "", budget: "", date: "" };
+const empty: QuoteInput = { name: "", business: "", service: "", idea: "", budget: "", date: "" };
 
 function validate(quote: QuoteInput): Errors {
   const errors: Errors = {};
   if (!quote.name.trim()) errors.name = "Escribí tu nombre.";
   if (!quote.business.trim()) errors.business = "Escribí el nombre del negocio.";
-  if (!quote.service.trim()) errors.service = "Elegí el tipo de servicio.";
+  if (!quote.service.trim()) errors.service = "Elegí una opción.";
   if (!quote.idea.trim()) errors.idea = "Contame sobre el proyecto.";
   return errors;
 }
@@ -35,15 +35,12 @@ export default function Contact({ dedicated = false }: { dedicated?: boolean }) 
   const [manual, setManual] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const errorSummary = useId();
-  const message = buildQuoteMessage({
-    ...quote,
-    packageTitle: packages.find((item) => item.title === quote.packageTitle)?.title ?? quote.packageTitle,
-  });
+  const message = buildQuoteMessage(quote);
 
   useEffect(() => {
     const match = packages.find((item) => item.id === packageQuery);
     if (!match) return;
-    setQuote((current) => ({ ...current, packageTitle: match.title }));
+    setQuote((current) => ({ ...current, service: match.title }));
   }, [packageQuery]);
 
   function update(field: keyof QuoteInput, value: string) {
@@ -137,18 +134,14 @@ export default function Contact({ dedicated = false }: { dedicated?: boolean }) 
           <input id="business" name="business" autoComplete="organization" maxLength={120} value={quote.business} aria-invalid={!!errors.business} aria-describedby={errors.business ? "business-error" : undefined} onChange={(event) => update("business", event.target.value)} />
           {errors.business && <p className="field-error" id="business-error">{errors.business}</p>}
 
-          <label htmlFor="service">Tipo de servicio</label>
+          <label htmlFor="service">¿Qué necesitás?</label>
           <select id="service" name="service" value={quote.service} aria-invalid={!!errors.service} aria-describedby={errors.service ? "service-error" : undefined} onChange={(event) => update("service", event.target.value)}>
-            <option value="">Elegí un servicio</option>
-            {services.map((item) => <option key={item.id} value={item.title}>{item.title}</option>)}
+            <option value="">Elegí una opción</option>
+            {packages.map((item) => <option key={item.id} value={item.title}>{item.title}</option>)}
+            <option value="Rediseño web">Rediseño web</option>
+            <option value="Quiero orientación">Quiero orientación</option>
           </select>
           {errors.service && <p className="field-error" id="service-error">{errors.service}</p>}
-
-          <label htmlFor="package">Paquete</label>
-          <select id="package" name="package" value={quote.packageTitle} onChange={(event) => update("packageTitle", event.target.value)}>
-            <option value="">Sin paquete por ahora</option>
-            {packages.map((item) => <option key={item.id} value={item.title}>{item.title}</option>)}
-          </select>
 
           <label htmlFor="idea">Descripción del proyecto</label>
           <textarea id="idea" name="idea" rows={4} maxLength={1500} value={quote.idea} aria-invalid={!!errors.idea} aria-describedby={errors.idea ? "idea-error" : undefined} onChange={(event) => update("idea", event.target.value)} />
@@ -167,19 +160,8 @@ export default function Contact({ dedicated = false }: { dedicated?: boolean }) 
           <p className="eyebrow">Good things start with a conversation.</p>
           <ChannelTitle id="channel-title" ref={heading} tabIndex={-1} className="channel-title">¿Por dónde preferís contactarnos?</ChannelTitle>
           <div className="channel-list">
-            <a className="channel channel-whatsapp" href={whatsappQuoteHref(message)} target="_blank" rel="noopener noreferrer" onClick={(event) => {
-              const href = whatsappQuoteHref(message);
-              if (href.length <= 1800) {
-                setNotice("WhatsApp se abrió con el mensaje listo. Confirmá el envío en la aplicación.");
-                return;
-              }
-              event.preventDefault();
-              window.open(channels.whatsapp.href, "_blank", "noopener,noreferrer");
-              void copyMessage().then((copied) => {
-                setNotice(copied
-                  ? "El mensaje es largo para el enlace. Quedó copiado: pegalo en WhatsApp y confirmá el envío."
-                  : "El mensaje es largo. Copialo de la vista previa y pegalo en WhatsApp.");
-              });
+            <a className="channel channel-whatsapp" href={whatsappQuoteHref(message)} target="_blank" rel="noopener noreferrer" onClick={() => {
+              setNotice("WhatsApp se abrió con el mensaje listo. Confirmá el envío en la aplicación.");
             }}>
               <span className="channel-gem" aria-hidden="true" />
               <ChannelMark id="whatsapp" />
@@ -190,7 +172,7 @@ export default function Contact({ dedicated = false }: { dedicated?: boolean }) 
               <span className="channel-gem" aria-hidden="true" />
               <ChannelMark id="instagram" />
               <span className="channel-name">Instagram</span>
-              <span className="channel-handle">{channels.instagram.handle}</span>
+              <span className="channel-handle">Abrir chat · copiar mensaje</span>
             </a>
             <a className="channel channel-facebook" href={channels.facebook.href} target="_blank" rel="noopener noreferrer" onClick={() => openSocial("facebook")}>
               <span className="channel-gem" aria-hidden="true" />

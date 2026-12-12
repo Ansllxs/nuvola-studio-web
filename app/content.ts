@@ -7,7 +7,7 @@ export const channels = {
   instagram: {
     name: "Instagram",
     handle: "@nuvolastudio.cr",
-    href: "https://www.instagram.com/nuvolastudio.cr/",
+    href: "https://ig.me/m/nuvolastudio.cr",
   },
   facebook: {
     name: "Facebook",
@@ -95,8 +95,8 @@ export const projects = [
     description: "Una propuesta web para presentar soluciones energéticas y darle espacio a los casos de la empresa.",
     detail: "El diseño organiza la oferta por tipo de solución y conecta la portada con páginas de empresa y casos. La galería muestra las composiciones aprobadas.",
     cover: "/media/Bioenergy-aprobado-Home.webp",
-    preview: "/media/Bioenergy-aprobado-Home.webp",
-    compact: "/media/bioenergy-mobile.webp",
+    preview: "/media/bioenergy-desktop.jpg",
+    compact: "/media/bioenergy-mobile.jpg",
     compactLabel: "Portada del sitio en celular",
     gallery: [
       { file: "Bioenergy-aprobado-Home.webp", label: "Portada", note: "La portada organiza la oferta por tipo de solución.", width: 420, height: 831 },
@@ -120,10 +120,10 @@ export const projects = [
     compact: "/media/coeli-mobile.webp",
     compactLabel: "Captura del flujo de reserva en celular",
     gallery: [
-      { file: "01-COELI-Web.webp", label: "Portada del sitio", note: "La portada presenta la barbería. La reserva arranca desde ahí.", width: 1080, height: 1350 },
-      { file: "02-COELI-Web.webp", label: "Selección de servicio", note: "El primer paso del flujo es elegir el servicio.", width: 1080, height: 1350 },
-      { file: "03-COELI-Web.webp", label: "Selección de fecha y hora", note: "Después se elige la fecha y la hora.", width: 1080, height: 1350 },
-      { file: "04-COELI-Web.webp", label: "Datos y confirmación", note: "El recorrido cierra con la confirmación de los datos.", width: 1080, height: 1350 },
+      { file: "coeli-cover.webp", label: "Portada del sitio", note: "La portada presenta la barbería. La reserva arranca desde ahí.", width: 950, height: 546 },
+      { file: "02-COELI-Web.webp", label: "Selección de servicio", note: "El primer paso del flujo es elegir el servicio.", width: 424, height: 860, crop: "577 294 424 860" },
+      { file: "03-COELI-Web.webp", label: "Selección de fecha y hora", note: "Después se elige la fecha y la hora.", width: 424, height: 860, crop: "577 294 424 860" },
+      { file: "04-COELI-Web.webp", label: "Datos y confirmación", note: "El recorrido cierra con la confirmación de los datos.", width: 425, height: 860, crop: "567 201 425 860" },
     ],
   },
   {

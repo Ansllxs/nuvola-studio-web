@@ -70,11 +70,15 @@ export default function CaseStudy({ project }: { project: Project }) {
       <div className="wrap">
         <p className="case-index">05 — Project gallery</p>
         <h2 id="case-gallery">Capturas del proyecto<span>.</span></h2>
-        <ul className="case-gallery">
+        <ul className={`case-gallery case-gallery-${project.slug}`}>
           {project.gallery.map((item) => <li key={item.file}>
-            <a className="step-frame" href={`/media/${item.file}`} aria-label={`Abrir imagen completa: ${item.label}`}>
+            {"crop" in item && item.crop ? <div className="step-frame case-screen">
+              <svg viewBox={item.crop} width={item.width} height={item.height} role="img" aria-label={`${item.label} de ${project.name}`}>
+                <image href={`/media/${item.file}`} width="1080" height="1350" />
+              </svg>
+            </div> : <a className="step-frame" href={`/media/${item.file}`} aria-label={`Abrir imagen completa: ${item.label}`}>
               <img src={`/media/${item.file}`} alt={`${item.label} de ${project.name}`} width={item.width} height={item.height} />
-            </a>
+            </a>}
             <p>{item.label}</p>
           </li>)}
         </ul>

@@ -7,6 +7,8 @@ import { packagePrice, packages } from "./content";
 export default function PackageOptions() {
   const [selected, setSelected] = useState<string | null>(null);
   const panelId = useId();
+  const track = useRef<HTMLDivElement>(null);
+  const [current, setCurrent] = useState(0);
   const title = useRef<HTMLHeadingElement>(null);
   const trigger = useRef<HTMLButtonElement | null>(null);
   const active = packages.find((item) => item.id === selected);
@@ -25,8 +27,35 @@ export default function PackageOptions() {
     trigger.current?.focus();
   }
 
+  function showPackage(index: number) {
+    const container = track.current;
+    const card = container?.children[index] as HTMLElement | undefined;
+    if (!container || !card) return;
+    container.scrollTo({ left: card.offsetLeft - (container.children[0] as HTMLElement).offsetLeft,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+  }
+
   return <>
-    <div className="package-grid">
+    <div className="package-navigation" aria-label="Navegación de paquetes">
+      <span>Deslizá para explorar</span>
+      <div>{packages.map((item, index) => <button key={item.id} type="button" aria-label={`Mostrar ${item.title}`} aria-pressed={current === index} onClick={() => showPackage(index)}><span /></button>)}</div>
+    </div>
+    <div className="package-grid" ref={track} role="region" aria-label="Paquetes disponibles" tabIndex={0}
+      onScroll={() => {
+        const container = track.current;
+        if (!container) return;
+        const origin = (container.children[0] as HTMLElement).offsetLeft;
+        let closest = 0;
+        Array.from(container.children).forEach((child, index) => {
+          if (Math.abs((child as HTMLElement).offsetLeft - origin - container.scrollLeft) < Math.abs((container.children[closest] as HTMLElement).offsetLeft - origin - container.scrollLeft)) closest = index;
+        });
+        setCurrent(closest);
+      }}
+      onKeyDown={(event) => {
+        if (event.target !== event.currentTarget || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+        event.preventDefault();
+        showPackage(Math.max(0, Math.min(packages.length - 1, current + (event.key === "ArrowRight" ? 1 : -1))));
+      }}>
       {packages.map((item) => <article key={item.id} className={`package package-${item.id}${selected === item.id ? " package-selected" : ""}`}>
         <div className="package-symbol" aria-hidden="true"><i /><i /><i /></div>
         <p className="eyebrow">{packagePrice(item.price)}</p>

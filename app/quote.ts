@@ -4,7 +4,6 @@ export type QuoteInput = {
   name: string;
   business: string;
   service: string;
-  packageTitle: string;
   idea: string;
   budget: string;
   date: string;
@@ -26,7 +25,6 @@ export function buildQuoteMessage(input: QuoteInput) {
     "",
     `Servicio: ${input.service.trim()}`,
   ];
-  if (input.packageTitle.trim()) lines.push("", `Paquete: ${input.packageTitle.trim()}`);
   lines.push("", `Sobre mi proyecto: ${input.idea.trim()}`);
   if (input.budget.trim()) lines.push("", `Presupuesto aproximado: ${input.budget.trim()}`);
   if (input.date.trim()) lines.push("", `Fecha deseada: ${formatLaunchDate(input.date)}`);

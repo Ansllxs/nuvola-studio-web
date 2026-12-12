@@ -33,3 +33,15 @@
 @media (max-width: 560px) {
   .case-gallery { grid-template-columns: 1fr; }
 }
+
+.case-gallery-coeli { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 1.5rem; }
+.case-gallery-coeli > li:first-child { grid-column: 1 / -1; }
+.case-gallery-coeli > li:first-child .step-frame { padding: 1.5rem; }
+.case-gallery-coeli > li:first-child img { width: min(100%, 780px); max-height: none; }
+.case-gallery .case-screen { width: min(100%, 280px); margin-inline: auto; padding: 6px; border-radius: 20px; background: #242424; box-shadow: 0 18px 32px -24px #19191966; }
+.case-screen svg { display: block; width: 100%; height: auto; border-radius: 15px; overflow: hidden; }
+.case-gallery-coeli p { text-align: center; }
+@media (max-width: 560px) {
+  .case-gallery-coeli { grid-template-columns: 1fr; }
+  .case-gallery-coeli > li:first-child .step-frame { padding: .5rem; }
+}

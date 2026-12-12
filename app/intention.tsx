@@ -4,7 +4,8 @@ import { projects } from "./content";
 const phoneSize = (slug: string) => slug === "coeli" ? { width: 441, height: 871 } : { width: 390, height: 844 };
 
 export default function Intention() {
-  return <section className="intention" aria-labelledby="intention-title">
+  return <section className="intention" aria-labelledby="project-grid-title">
+    <h2 id="project-grid-title" className="sr-only">Proyectos seleccionados</h2>
     <ol className="intention-mosaic wrap">
       {projects.map((project, index) => {
         const role = index === 0 ? "feature" : index % 2 === 1 ? "balance" : "capture";
@@ -14,7 +15,7 @@ export default function Intention() {
             <span className="intention-num">0{index + 1}</span>
             <span className="intention-gem" aria-hidden="true" />
             <div className="intention-cluster">
-              <div className="intention-laptop device-frame">
+              <div className="intention-laptop device-frame device-laptop">
                 <img src={project.preview ?? project.cover} alt={`${project.name}: vista de escritorio`} width={1280} height={800} />
               </div>
               <div className={`intention-phone device-frame seat-${project.slug}`}>

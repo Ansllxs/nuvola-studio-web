@@ -106,7 +106,7 @@ export default function ProjectShowcase({ startCompact = false }: { startCompact
         const screen = item.slug === "coeli" ? { width: 441, height: 871 } : { width: 390, height: 844 };
         return <div key={item.slug} className={`device-seat seat-${item.slug} device-${position}${quiet ? " device-quiet" : ""}`} aria-hidden={offset !== 0}
           role="group" aria-roledescription="diapositiva" aria-label={`${itemIndex + 1} de ${projects.length}: ${item.name}`}>
-          <div className="device-frame">
+          <div className={`device-frame${compact ? "" : " device-laptop"}`}>
             <img draggable={false} src={compact ? item.compact : (item.preview ?? item.cover)}
               alt={offset === 0 ? `${item.name}: ${compact ? item.compactLabel : "vista de escritorio"}` : ""}
               width={compact ? screen.width : 1440} height={compact ? screen.height : 900} decoding="async" />
