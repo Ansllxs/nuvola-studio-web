@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
 type Phase = "off" | "down" | "up";
 
@@ -29,6 +29,26 @@ export default function RouteCurtain({ children }: { children: ReactNode }) {
     later(() => setPhase("off"), 480);
   }
 
+  useLayoutEffect(() => {
+    const restoration = history.scrollRestoration;
+    history.scrollRestoration = "manual";
+    const navigation = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    const reload = navigation?.type === "reload";
+    if (reload) window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    function onPageShow(event: PageTransitionEvent) {
+      if (reload || (event.persisted && !location.hash)) window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }
+    window.addEventListener("pageshow", onPageShow);
+    return () => {
+      history.scrollRestoration = restoration;
+      window.removeEventListener("pageshow", onPageShow);
+    };
+  }, []);
+
+  useLayoutEffect(() => {
+    if (!location.hash) window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [pathname]);
+
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     const sync = () => { reduced.current = media.matches; };
@@ -49,18 +69,26 @@ export default function RouteCurtain({ children }: { children: ReactNode }) {
       if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
       let url: URL;
       try { url = new URL(href, location.href); } catch { return; }
-      if (url.origin !== location.origin) return;
+      if (url.origin !== location.origin || link.hreflang || url.pathname.startsWith("/media/")) return;
       const next = `${url.pathname}${url.search}${url.hash}`;
       const here = `${location.pathname}${location.search}${location.hash}`;
-      if (next === here || (url.pathname === location.pathname && url.hash && url.search === location.search)) return;
-      if (reduced.current) return;
+      if (url.hash) return;
       event.preventDefault();
+      if (url.pathname === location.pathname) {
+        if (next !== here) router.push(next, { scroll: false });
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+        return;
+      }
+      if (reduced.current) {
+        router.push(next, { scroll: false });
+        return;
+      }
       pending.current = next;
       clearTimers();
       setPhase("down");
       later(() => {
         if (pending.current !== next) return;
-        router.push(next);
+        router.push(next, { scroll: false });
         later(() => { if (pending.current === next) reveal(); }, 720);
       }, 420);
     }

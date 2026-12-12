@@ -1,3 +1,6 @@
+"use client";
+
+import { useSite } from "./site-context";
 import { channels, type ChannelId } from "./content";
 
 export function ChannelMark({ id }: { id: ChannelId }) {
@@ -11,13 +14,14 @@ export function ChannelMark({ id }: { id: ChannelId }) {
 }
 
 export function SocialLinks({ icons = false, className = "" }: { icons?: boolean; className?: string }) {
+  const { chatHref, onChat } = useSite();
   const ids = Object.keys(channels) as ChannelId[];
   return <ul className={`social-links${icons ? " is-icons" : ""} ${className}`.trim()}>
     {ids.map((id) => {
       const channel = channels[id];
       const label = id === "facebook" ? channel.name : `${channel.name}, ${channel.handle}`;
       return <li key={id}>
-        <a href={channel.href} target="_blank" rel="noopener noreferrer" aria-label={label}>
+        <a href={chatHref(id)} onClick={() => onChat(id)} target="_blank" rel="noopener noreferrer" aria-label={label}>
           <ChannelMark id={id} />
           {icons ? <span className="sr-only">{channel.name}</span> : <span>{id === "facebook" ? channel.name : channel.handle}</span>}
         </a>

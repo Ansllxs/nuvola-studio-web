@@ -1,17 +1,17 @@
 # Nuvola Studio
 
-Portafolio de diseño web y desarrollo. Proyecto autónomo en Next.js y TypeScript con exportación estática.
+Portafolio bilingüe de diseño web y desarrollo. Proyecto autónomo en Next.js y TypeScript con exportación estática.
 
 ## Vista local
 
-Con Node.js 20 o superior:
+Usá Node.js 20 o superior.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Abrí http://localhost:3000. Para validar tipos y generar el sitio estático:
+Abrí http://localhost:3000. Para validar tipos y generar el sitio estático, ejecutá estos comandos.
 
 ```sh
 npm run typecheck
@@ -22,21 +22,27 @@ La versión de producción queda en `out/`. Para verla en local podés ejecutar 
 
 ## Páginas
 
-- `/proyectos/` contiene el carrusel y la galería.
-- `/proyectos/compacta/` abre el visor con el marco de celular seleccionado.
-- `/servicios/` reúne los servicios y paquetes.
-- `/contacto/` prepara el mensaje. Los enlaces de los paquetes llevan la selección al formulario.
+El selector del menú cambia de idioma en la misma página. El español usa las rutas originales. El inglés tiene su propia raíz en `/en/`. Ambos grupos usan las mismas secciones y capturas.
+
+| Página | Español | Inglés |
+| --- | --- | --- |
+| Inicio | `/` | `/en/` |
+| Proyectos | `/proyectos/` | `/en/projects/` |
+| Caso | `/proyectos/[slug]/` | `/en/projects/[slug]/` |
+| Vista de celular | `/proyectos/compacta/` | `/en/projects/compact/` |
+| Servicios | `/servicios/` | `/en/services/` |
+| Contacto | `/contacto/` | `/en/contact/` |
 
 ## Contenido editable
 
-- `app/content.ts` tiene los casos, los paquetes, los precios y el canal de contacto.
+- `app/content.ts` contiene los casos, los servicios, los paquetes, los precios y los canales de contacto. `app/localized-content.ts` contiene sus textos en inglés. Las descripciones de cada captura siguen el orden de la galería en español.
+- `app/home.tsx` contiene la portada y sus secciones. `app/language.ts` define las rutas equivalentes.
 - Cada paquete muestra «Por cotización» con `price: null`. Para mostrar un monto preliminar, usá por ejemplo `price: { amount: 250000, currency: "CRC", draft: true }`. El monto del ejemplo es ilustrativo.
-- El contacto prepara el texto dentro del navegador. La persona lo puede copiar y abrir el DM. Confirmá el usuario propuesto de Instagram antes de publicar. Si configurás un correo, el formulario también puede preparar un borrador en la aplicación de correo.
-- Las galerías conservan los mockups aprobados de Bioenergy, las capturas de COELI y el prototipo original de Morpho. El visor usa capturas móviles reales de Bioenergy y Morpho (390 × 844), tomadas de sus proyectos locales, y la captura móvil existente del flujo de COELI. Las imágenes de celular se muestran completas, sin recortar la composición de escritorio.
-- El carrusel avanza cada 5 segundos, con pausa manual y suspensión mientras se usa con teclado, está fuera de pantalla o la pestaña está oculta. Respeta movimiento reducido. Flechas, selectores y deslizamiento táctil siguen disponibles.
-- Los paquetes comparten un panel de detalles en Inicio y Servicios. Su contenido y precio se editan en `app/content.ts`.
-- La navegación se contrae al bajar y vuelve a su tamaño original al regresar al inicio. Mantiene un espacio fijo para evitar saltos en el contenido.
-- `app/styles.css` contiene los colores del manual y el movimiento. Las transiciones de scroll usan CSS nativo, con degradación al diseño estático y soporte para movimiento reducido.
+- El formulario prepara el mensaje en el idioma elegido. WhatsApp recibe el texto en el enlace. Instagram y Messenger abren el chat y ofrecen el mensaje para pegar. Si el navegador bloquea el portapapeles, la persona puede copiarlo manualmente. El envío se confirma en cada aplicación.
+- Las galerías conservan los mockups de Bioenergy, las capturas de COELI y el prototipo de Morpho. En COELI, la portada va arriba y las tres capturas del flujo de reservas se muestran juntas.
+- El carrusel de Inicio avanza cada tres segundos. Se pausa con el control manual, al navegar con teclado, cuando sale de pantalla o al ocultar la pestaña. Respeta la preferencia de movimiento reducido.
+- `app/swipe-row.tsx` permite recorrer proyectos, capturas, funciones, servicios y paquetes con gestos, botones o teclado hasta los 800 px. En pantallas más anchas conserva las columnas.
+- `app/styles.css` contiene los colores y el movimiento. Al entrar a otra página o recargar, el menú arranca extendido. Se contrae al bajar.
 
 ## Referencias
 

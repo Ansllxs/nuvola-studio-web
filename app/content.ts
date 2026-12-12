@@ -10,9 +10,9 @@ export const channels = {
     href: "https://ig.me/m/nuvolastudio.cr",
   },
   facebook: {
-    name: "Facebook",
-    handle: "Facebook",
-    href: "https://www.facebook.com/share/1ADx8eyg7p/?mibextid=wwXIfr",
+    name: "Messenger",
+    handle: "Nuvola Studio",
+    href: "https://m.me/61597563686387",
   },
 } as const;
 
@@ -76,9 +76,10 @@ export const packages: Package[] = [
   },
 ];
 
-export function packagePrice(price: Pricing) {
-  if (!price) return "Por cotización";
-  const amount = new Intl.NumberFormat("es-CR", { style: "currency", currency: price.currency }).format(price.amount);
+export function packagePrice(price: Pricing, en = false) {
+  if (!price) return en ? "By quote" : "Por cotización";
+  const amount = new Intl.NumberFormat(en ? "en-US" : "es-CR", { style: "currency", currency: price.currency }).format(price.amount);
+  if (en) return price.draft ? `From ${amount} · estimate` : `From ${amount}`;
   return price.draft ? `Desde ${amount} · precio preliminar` : `Desde ${amount}`;
 }
 

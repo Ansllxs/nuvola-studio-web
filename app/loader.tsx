@@ -1,5 +1,7 @@
 "use client";
 
+import { useSite } from "./site-context";
+
 import { useEffect, useRef, useState } from "react";
 
 const duration = 5600;
@@ -10,6 +12,7 @@ function ease(time: number) {
 }
 
 export default function Loader({ lines, viewBox }: { lines: { transform: string; path: string }[]; viewBox: string }) {
+  const { en } = useSite();
   const dialog = useRef<HTMLDialogElement>(null);
   const player = useRef({ paused: false, elapsed: 0, wake: () => {} });
   const [paused, setPaused] = useState(false);
@@ -118,7 +121,7 @@ export default function Loader({ lines, viewBox }: { lines: { transform: string;
     clock.wake();
   }
 
-  return <dialog className="brand-loader" ref={dialog} aria-label="Animación de bienvenida de Nuvola Studio">
+  return <dialog className="brand-loader" ref={dialog} aria-label={en ? "Nuvola Studio intro" : "Animación de bienvenida de Nuvola Studio"}>
     <svg viewBox={viewBox} role="img" aria-label="nuvola studio, design & development">
       <g className="loader-outlines" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
         {lines.map(({ transform, path }, lineIndex) => {
@@ -134,9 +137,9 @@ export default function Loader({ lines, viewBox }: { lines: { transform: string;
       </g>
     </svg>
     <div className="loader-controls">
-      <button autoFocus onClick={() => dialog.current?.close()}>Saltar</button>
-      <button onClick={() => playback()}>{paused ? "Reproducir" : "Pausar"}</button>
-      <button onClick={() => playback(true)}>Repetir</button>
+      <button autoFocus onClick={() => dialog.current?.close()}>{en ? "Skip" : "Saltar"}</button>
+      <button onClick={() => playback()}>{en ? (paused ? "Play" : "Pause") : paused ? "Reproducir" : "Pausar"}</button>
+      <button onClick={() => playback(true)}>{en ? "Replay" : "Repetir"}</button>
     </div>
   </dialog>;
 }

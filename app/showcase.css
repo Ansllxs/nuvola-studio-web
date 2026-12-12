@@ -96,10 +96,9 @@
 }
 .intention-laptop { width: 94%; }
 .intention-phone { box-shadow: none; background: #f4f1ea; }
-.intention-laptop { position: relative; width: max-content; max-width: 100%; border-radius: 0; }
-.intention-laptop::after { display: none; }
+
 .intention-laptop img, .intention-phone img {
-  display: block; width: auto; max-width: 100%; height: auto;
+  display: block; width: 100%; max-width: 100%; height: auto;
   object-fit: contain; object-position: center top; filter: none; background: transparent; border-radius: 0;
 }
 .intention-phone { position: absolute; z-index: 2; width: 6.6rem; right: .2rem; bottom: .35rem; border-radius: 18px; padding: 4px; background: #fffdf8; }

@@ -17,8 +17,8 @@
 .case-features h3 { margin-bottom: .4rem; font-size: clamp(1.25rem, 2vw, 1.7rem); }
 .case-gallery { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; align-items: start; }
 .case-gallery .step-frame { display: grid; place-items: center; min-height: 0; padding: .5rem; background: #efece4; }
-.case-gallery img { width: auto; max-width: 100%; max-height: min(62vh, 34rem); height: auto; object-fit: contain; }
-.case-gallery p { margin-top: .55rem; font: .72rem/1.4 var(--mono); letter-spacing: .04em; text-transform: uppercase; }
+.case-gallery .step-frame img { width: auto; max-width: 100%; max-height: min(62vh, 34rem); height: auto; object-fit: contain; }
+.case-gallery p, .case-cover figcaption { margin-top: .55rem; font: .72rem/1.4 var(--mono); letter-spacing: .04em; text-transform: uppercase; }
 .case-next { padding-block: clamp(2.4rem, 6vw, 5rem); background: var(--ink); color: var(--cream); }
 .case-next-link { display: inline-block; margin: .3rem 0 1.2rem; font-size: clamp(2.2rem, 5vw, 4.2rem); font-weight: 700; letter-spacing: -.05em; line-height: 1.05; text-decoration: none; }
 .case-next .back { color: var(--lime); }
@@ -26,22 +26,14 @@
 .case-overview.coeli { background: var(--orange); }
 .case-overview.morpho { background: var(--pink); }
 
+.case-cover { grid-template-columns: 1fr; text-align: center; margin-bottom: 2rem; gap: 0; }
+.case-cover .step-frame { padding: clamp(.5rem, 2vw, 1.5rem); }
+.case-cover .step-frame img { width: min(100%, 780px); max-height: none; }
 @media (max-width: 800px) {
-  .case-meta, .case-split, .case-features, .case-gallery { grid-template-columns: 1fr; }
-  .case-gallery { grid-template-columns: 1fr 1fr; }
-}
-@media (max-width: 560px) {
-  .case-gallery { grid-template-columns: 1fr; }
+  .case-meta, .case-split { grid-template-columns: 1fr; }
+  .case-cover { margin-bottom: 1rem; }
 }
 
-.case-gallery-coeli { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 1.5rem; }
-.case-gallery-coeli > li:first-child { grid-column: 1 / -1; }
-.case-gallery-coeli > li:first-child .step-frame { padding: 1.5rem; }
-.case-gallery-coeli > li:first-child img { width: min(100%, 780px); max-height: none; }
 .case-gallery .case-screen { width: min(100%, 280px); margin-inline: auto; padding: 6px; border-radius: 20px; background: #242424; box-shadow: 0 18px 32px -24px #19191966; }
 .case-screen svg { display: block; width: 100%; height: auto; border-radius: 15px; overflow: hidden; }
 .case-gallery-coeli p { text-align: center; }
-@media (max-width: 560px) {
-  .case-gallery-coeli { grid-template-columns: 1fr; }
-  .case-gallery-coeli > li:first-child .step-frame { padding: .5rem; }
-}
