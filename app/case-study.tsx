@@ -46,7 +46,7 @@ export default function CaseStudy({ project, locale }: { project: Project; local
         <h2 id="case-experience">{en ? "Desktop and mobile" : "Escritorio y celular"}<span>.</span></h2>
         <div className="device-pair">
           <div className="device-frame device-laptop">
-            <img src={project.preview ?? project.cover} alt={`${project.name}: ${en ? "Desktop view" : "Vista de escritorio"}`} width={1280} height={800} />
+            <img src={project.preview ?? project.cover} alt={`${project.name}: ${en ? "Desktop view" : "Vista de escritorio"}`} {...project.previewSize} />
           </div>
           <div className={`device-frame device-phone seat-${project.slug}`}>
             <img src={project.compact} alt={`${project.name}: ${project.compactLabel}`} width={phone.width} height={phone.height} />

@@ -171,7 +171,7 @@ export default function WorkMotion() {
             <span className="motion-kind">{item.kind}</span>
           </span>
           <span className="motion-shot" data-shot={item.slug} ref={(node) => { shots.current[item.slug] = node; }}>
-            <img src={item.preview ?? item.cover} alt="" width={1440} height={900} />
+            <img src={item.preview ?? item.cover} alt="" {...item.previewSize} />
           </span>
         </button>
       </li>)}
@@ -194,7 +194,7 @@ export default function WorkMotion() {
           <div className="device-pair">
             <div className="motion-flight" ref={flight}>
               <div className="device-frame device-laptop">
-                <img key={project.slug} src={project.preview ?? project.cover} alt={`${project.name}: vista de escritorio`} width={1440} height={900} />
+                <img key={project.slug} src={project.preview ?? project.cover} alt={`${project.name}: vista de escritorio`} {...project.previewSize} />
               </div>
             </div>
             <div className={`device-frame device-phone seat-${project.slug}`}>

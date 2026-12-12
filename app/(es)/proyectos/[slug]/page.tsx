@@ -1,6 +1,8 @@
 import { ProjectPage, projectMetadata, type ProjectParams } from "../../../project-page";
 import { projects } from "../../../content";
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return projects.map(({ slug }) => ({ slug }));
 }

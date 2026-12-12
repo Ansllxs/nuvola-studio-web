@@ -97,6 +97,7 @@ export const projects = [
     detail: "El diseño organiza la oferta por tipo de solución y conecta la portada con páginas de empresa y casos. La galería muestra las composiciones aprobadas.",
     cover: "/media/Bioenergy-aprobado-Home.webp",
     preview: "/media/bioenergy-desktop.jpg",
+    previewSize: { width: 1280, height: 720 },
     compact: "/media/bioenergy-mobile.jpg",
     compactLabel: "Portada del sitio en celular",
     gallery: [
@@ -118,6 +119,7 @@ export const projects = [
     detail: "El flujo de reserva guía a la persona desde la selección del servicio hasta la elección de fecha y hora y la confirmación de datos.",
     cover: "/media/coeli-cover.webp",
     preview: "/media/coeli-cover.webp",
+    previewSize: { width: 926, height: 550 },
     compact: "/media/coeli-mobile.webp",
     compactLabel: "Captura del flujo de reserva en celular",
     gallery: [
@@ -140,6 +142,7 @@ export const projects = [
     detail: "El prototipo conecta una portada visual con el catálogo de tours. El filtro permite acotar las opciones según la actividad que la persona quiere hacer.",
     cover: "/media/morpho-home.webp",
     preview: "/media/morpho-desktop.webp",
+    previewSize: { width: 1280, height: 720 },
     compact: "/media/morpho-mobile.webp",
     compactLabel: "Portada del sitio en celular",
     gallery: [

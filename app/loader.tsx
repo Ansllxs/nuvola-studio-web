@@ -1,8 +1,7 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { useSite } from "./site-context";
-
-import { useEffect, useRef, useState } from "react";
 
 const duration = 5600;
 const sessionKey = "nuvola-intro-v1";
@@ -14,12 +13,9 @@ function ease(time: number) {
 export default function Loader({ lines, viewBox }: { lines: { transform: string; path: string }[]; viewBox: string }) {
   const { en } = useSite();
   const dialog = useRef<HTMLDialogElement>(null);
-  const player = useRef({ paused: false, elapsed: 0, wake: () => {} });
-  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     const element = dialog.current;
-    const clock = player.current;
     if (!element) return;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     try {
@@ -39,6 +35,7 @@ export default function Loader({ lines, viewBox }: { lines: { transform: string;
       return { path, length, delay: Number(path.dataset.delay) };
     });
 
+    let elapsed = 0;
     let frame = 0;
     let previous: number | null = null;
 
@@ -59,15 +56,15 @@ export default function Loader({ lines, viewBox }: { lines: { transform: string;
     }
 
     function wake() {
-      if (!frame && element?.open && !document.hidden && !clock.paused) frame = requestAnimationFrame(tick);
+      if (!frame && element?.open && !document.hidden) frame = requestAnimationFrame(tick);
     }
 
     function tick(time: number) {
       frame = 0;
-      if (previous !== null) clock.elapsed += time - previous;
+      if (previous !== null) elapsed += time - previous;
       previous = time;
-      paint(clock.elapsed);
-      if (clock.elapsed >= duration) element?.close();
+      paint(elapsed);
+      if (elapsed >= duration) element?.close();
       else wake();
     }
 
@@ -86,12 +83,6 @@ export default function Loader({ lines, viewBox }: { lines: { transform: string;
       try { sessionStorage.setItem(sessionKey, "seen"); } catch { /* Optional storage. */ }
     }
 
-    clock.elapsed = 0;
-    clock.wake = () => {
-      stop();
-      paint(clock.elapsed);
-      wake();
-    };
     paint(0);
     wake();
 
@@ -103,7 +94,6 @@ export default function Loader({ lines, viewBox }: { lines: { transform: string;
 
     return () => {
       stop();
-      clock.wake = () => {};
       document.removeEventListener("visibilitychange", visibility);
       window.removeEventListener("pagehide", stop);
       window.removeEventListener("pageshow", wake);
@@ -113,15 +103,15 @@ export default function Loader({ lines, viewBox }: { lines: { transform: string;
     };
   }, []);
 
-  function playback(replay = false) {
-    const clock = player.current;
-    if (replay) clock.elapsed = 0;
-    clock.paused = replay ? false : !clock.paused;
-    setPaused(clock.paused);
-    clock.wake();
-  }
-
-  return <dialog className="brand-loader" ref={dialog} aria-label={en ? "Nuvola Studio intro" : "Animación de bienvenida de Nuvola Studio"}>
+  return <dialog className="brand-loader" ref={dialog}
+    aria-label={en ? "Nuvola Studio intro. Press Escape to skip." : "Animación de Nuvola Studio. Presioná Escape para saltar."}
+    onClick={event => event.currentTarget.close()}
+    onKeyDown={event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        event.currentTarget.close();
+      }
+    }}>
     <svg viewBox={viewBox} role="img" aria-label="nuvola studio, design & development">
       <g className="loader-outlines" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
         {lines.map(({ transform, path }, lineIndex) => {
@@ -136,10 +126,5 @@ export default function Loader({ lines, viewBox }: { lines: { transform: string;
         {lines.map(({ transform, path }) => <path key={transform} transform={transform} d={path} />)}
       </g>
     </svg>
-    <div className="loader-controls">
-      <button autoFocus onClick={() => dialog.current?.close()}>{en ? "Skip" : "Saltar"}</button>
-      <button onClick={() => playback()}>{en ? (paused ? "Play" : "Pause") : paused ? "Reproducir" : "Pausar"}</button>
-      <button onClick={() => playback(true)}>{en ? "Replay" : "Repetir"}</button>
-    </div>
   </dialog>;
 }

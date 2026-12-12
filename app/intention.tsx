@@ -21,7 +21,7 @@ export default function Intention({ locale }: { locale: Locale }) {
             <span className="intention-gem" aria-hidden="true" />
             <div className="intention-cluster">
               <div className="intention-laptop device-frame device-laptop">
-                <img src={project.preview ?? project.cover} alt={`${project.name}: ${en ? "Desktop view" : "Vista de escritorio"}`} width={1280} height={800} />
+                <img src={project.preview ?? project.cover} alt={`${project.name}: ${en ? "Desktop view" : "Vista de escritorio"}`} {...project.previewSize} />
               </div>
               <div className={`intention-phone device-frame seat-${project.slug}`}>
                 <img src={project.compact} alt={`${project.name}: ${project.compactLabel}`} width={phone.width} height={phone.height} />

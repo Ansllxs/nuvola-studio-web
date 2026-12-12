@@ -113,7 +113,7 @@ export default function ProjectShowcase({ startCompact = false }: { startCompact
           <div className={`device-frame${compact ? "" : " device-laptop"}`}>
             <img draggable={false} src={compact ? item.compact : (item.preview ?? item.cover)}
               alt={offset === 0 ? `${item.name}: ${compact ? item.compactLabel : en ? "Desktop view" : "Vista de escritorio"}` : ""}
-              width={compact ? screen.width : 1440} height={compact ? screen.height : 900} decoding="async" />
+              {...(compact ? screen : item.previewSize)} decoding="async" />
           </div>
         </div>;
       })}
