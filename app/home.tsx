@@ -100,10 +100,10 @@ export default function Home({ locale }: { locale: Locale }) {
           <div className="studio-copy">
             <p className="eyebrow">{en ? "The studio" : "El estudio"}</p>
             <h2 className="kinetic-title"><span>{en ? "Design" : "Diseño"}</span> <span>{en ? "with" : "con"}</span> <span>{en ? "technical" : "criterio"}</span> <span>{en ? "insight" : "técnico"}</span><span>.</span></h2>
-            <p>{en ? "I’m Angie, the founder of Nuvola Studio. I design and build websites in Costa Rica, from the first sketch to the final click." : "Soy Angie, fundadora de Nuvola Studio. Desde Costa Rica diseño y desarrollo sitios web, del primer boceto al último clic."}</p>
+            <p>{en ? "Angie Alpízar leads Nuvola Studio. Her background in computer engineering and cybersecurity shapes the studio’s approach to interface design." : "Angie Alpízar dirige Nuvola Studio. Su formación en computación y ciberseguridad orienta el diseño de interfaces del estudio."}</p>
             <p>{en ? "We can start with an idea, improve an existing site or bring a task online, like requesting a quote, browsing a catalog or booking an appointment." : "Podemos partir de una idea, mejorar tu sitio o llevar a la web algo que hoy hacés por aparte, como cotizar un servicio o agendar una cita."}</p>
             <div className="studio-actions">
-              <a className="button dark" href={links.profile}>{en ? "More about me" : "Más sobre mí"} <span aria-hidden="true">↗</span></a>
+              <a className="button dark" href={links.profile}>{en ? "About Angie" : "Sobre Angie"} <span aria-hidden="true">↗</span></a>
               <a href={links.services}>{en ? "Explore services" : "Conocé los servicios"} <span aria-hidden="true">↗</span></a>
             </div>
           </div>

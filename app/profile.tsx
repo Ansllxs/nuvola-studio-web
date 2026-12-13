@@ -2,7 +2,8 @@ import { Footer, Header } from "./chrome";
 import { routes, type Locale } from "./language";
 import ProfileHighlights from "./profile-highlights";
 import { ChannelMark } from "./marks";
-import SwipeRow from "./swipe-row";
+import Hackathons from "./profile-hackathons";
+import ProfileHistory from "./profile-history";
 import styles from "./profile.module.css";
 
 const profiles = [
@@ -31,82 +32,79 @@ const profiles = [
   },
 ];
 
-function Ribbon() {
-  return <svg className={styles.ribbon} aria-hidden="true" viewBox="0 0 1400 1000" preserveAspectRatio="none">
-    <defs>
-      <linearGradient id="profile-fold" x1="0" x2="0.15" y1="0" y2="1">
-        <stop stopColor="#221970" />
-        <stop offset=".23" stopColor="#4938f5" />
-        <stop offset=".45" stopColor="#9589ff" />
-        <stop offset=".61" stopColor="#4938f5" />
-        <stop offset=".85" stopColor="#231986" />
-        <stop offset="1" stopColor="#191919" />
-      </linearGradient>
-      <g id="profile-wave">
-        <path fill="url(#profile-fold)" d="M-140 63C445 221-278 675 347 898L370 1078C-433 753 246 310-140 295Z" />
-        {Array.from({ length: 12 }, (_, i) => <path key={i} fill="none" stroke="#f8f6ee" opacity=".28"
-          d={`M-140 ${63 + i * 19}C${445 - i * 17} ${221 + i * 7} ${-278 - i * 13} ${675 + i * 6} ${347 + i * 2} ${898 + i * 15}`} />)}
-      </g>
-    </defs>
-    <use href="#profile-wave" />
-    <use href="#profile-wave" transform="translate(1400,930) rotate(180)" />
-  </svg>;
-}
-
-function SectionIcon({ name }: { name: "work" | "school" | "code" }) {
-  const paths = {
-    work: "M4 7h16v13H4z M9 7V4h6v3 M4 12q8 4 16 0 M12 12v4",
-    school: "M2 9l10-5 10 5-10 5z M6 11v6q6 5 12 0v-6 M22 9v8",
-    code: "M7 6l-6 6 6 6 M17 6l6 6-6 6 M14 3l-4 18",
-  };
-  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65"
-    strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[name]} /></svg>;
+function Portrait({ en }: { en: boolean }) {
+  return <div className={styles.portrait}>
+    <svg className={styles.cutout} viewBox="0 0 500 500" role="img"
+      aria-label={en ? "Illustrated portrait of Angie Alpízar" : "Retrato ilustrado de Angie Alpízar"}>
+      <defs>
+        <clipPath id="angie-portrait">
+          <circle cx="250" cy="250" r="212" />
+          {Array.from({ length: 12 }, (_, i) =>
+            <circle key={i} cx="250" cy="78" r="78" transform={`rotate(${30 * i} 250 250)`} />)}
+        </clipPath>
+      </defs>
+      <image href="/media/angie-alpizar.webp" width="500" height="500" clipPath="url(#angie-portrait)" />
+    </svg>
+    <svg className={styles.seal} viewBox="0 0 140 140" aria-hidden="true">
+      <circle fill="var(--lime)" cx="70" cy="70" r="70" />
+      <path id="angie-seal" d="M70 17A53 53 0 1 1 69.99 17" fill="none" />
+      <text fill="currentColor" fontSize="12" fontWeight="700" letterSpacing="1.1">
+        <textPath href="#angie-seal" textLength="331">NUVOLA STUDIO · DESIGN &amp; DEVELOPMENT · </textPath>
+      </text>
+      <path d="M70 32v76M32 70h76M43 43l54 54m0-54-54 54" fill="none" stroke="currentColor" strokeWidth="8" />
+    </svg>
+  </div>;
 }
 
 export default function Profile({ locale }: { locale: Locale }) {
   const en = locale === "en";
   const links = routes[locale];
-  const education = [
+  const timeline = [
     {
+      year: "2026",
+      date: en ? "June 2026 – present" : "Junio de 2026 – actualidad",
+      title: "Nuvola Studio",
+      detail: en ? "Founder, designer and developer" : "Fundadora, diseñadora y desarrolladora",
+      note: en
+        ? "Independent studio specializing in interface design and web development for businesses."
+        : "Estudio independiente especializado en diseño de interfaces y desarrollo web para empresas y emprendimientos.",
+    },
+    {
+      year: "2025",
       date: en ? "2025 – present" : "2025 – actualidad",
       title: en ? "Computer Engineering" : "Ingeniería en Computación",
-      school: "Tecnológico de Costa Rica (TEC) · Cartago",
+      detail: "Tecnológico de Costa Rica (TEC)",
       note: en ? "Expected graduation in 2029" : "Graduación prevista para 2029",
     },
     {
+      year: "2022",
       date: "2022 – 2024",
-      title: en ? "Cybersecurity" : "Ciberseguridad",
-      school: "Colegio Técnico Profesional de Hojancha",
-      note: en ? "Technical diploma earned in 2024" : "Título de Técnico Medio obtenido en 2024",
+      title: en ? "Technical Diploma in Cybersecurity" : "Técnico Medio en Ciberseguridad",
+      detail: "Colegio Técnico Profesional de Hojancha",
     },
   ];
 
-  return <div className={styles.page}>
+  return <>
     <Header />
     <main id="contenido" tabIndex={-1} className={styles.main}>
-      <Ribbon />
-      <a className={styles.back} href={links.home + "#estudio"}>
-        <span aria-hidden="true">←</span>{en ? "Back to the studio" : "Volver al estudio"}
-      </a>
-      <div className={styles.intro}>
-        <div className={styles.portrait}>
-          <img src="/media/angie-alpizar.webp" width="900" height="900" fetchPriority="high"
-            alt={en ? "Illustrated portrait of Angie Alpízar" : "Retrato ilustrado de Angie Alpízar"} />
-        </div>
+      <div className={`wrap ${styles.intro}`}>
+        <a className={styles.back} href={links.home + "#estudio"}>
+          <span aria-hidden="true">←</span>{en ? "Back to the studio" : "Volver al estudio"}
+        </a>
+        <h1 className={styles.name}>Angie <span>Alpízar.</span></h1>
+        <Portrait en={en} />
         <div className={styles.bio}>
-          <p className={`eyebrow ${styles.location}`}>{en ? "Web design" : "Diseño web"} · Frontend · Web3</p>
-          <h1>{en ? "Hi, I’m" : "Hola, soy"} <span>Angie Alpízar.</span></h1>
-          <p className={styles.role}>{en ? "Founder of Nuvola Studio" : "Fundadora de Nuvola Studio"} · Cartago, Costa Rica</p>
+          <p className={styles.role}>{en ? "Founder of Nuvola Studio" : "Fundadora de Nuvola Studio"}</p>
           <p>{en
-            ? "I study Computer Engineering at TEC and run Nuvola Studio. I take websites from the first sketch in Figma to the code behind each interaction. I’ve also been part of award-winning teams at Stellar and Solana hackathons."
-            : "Estudio Ingeniería en Computación en el TEC y dirijo Nuvola Studio. Diseño y desarrollo sitios web, desde el primer boceto en Figma hasta el código detrás de cada interacción. También he formado parte de equipos premiados en hackathons de Stellar y Solana."}</p>
+            ? "Angie studies Computer Engineering at TEC and holds a technical diploma in cybersecurity. She specializes in interface design and frontend development, with a focus on usability and privacy."
+            : "Estudiante de Ingeniería en Computación en el TEC y técnica en ciberseguridad. Se especializa en diseño de interfaces y desarrollo frontend, con énfasis en usabilidad y privacidad."}</p>
           <div className={styles.actions}>
-            <a className="button lime" href="/Angie-Alpizar-CV.pdf" download="Angie-Alpizar-CV.pdf" hrefLang="es" type="application/pdf"
+            <a className="button" href="/Angie-Alpizar-CV.pdf" download="Angie-Alpizar-CV.pdf" hrefLang="es" type="application/pdf"
               aria-label={en ? "Download CV in Spanish (PDF)" : "Descargar CV en español (PDF)"}>
+              {en ? "Download CV" : "Descargar CV"}
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />
               </svg>
-              {en ? "Download CV" : "Descargar CV"}
             </a>
             <ul className={styles.socials} aria-label={en ? "Personal profiles" : "Redes personales"}>
               {profiles.map(({ name, href, mark }) => <li key={name}>
@@ -117,43 +115,14 @@ export default function Profile({ locale }: { locale: Locale }) {
         </div>
       </div>
 
-      <section className={styles.section}>
-        <h2><SectionIcon name="school" />{en ? "Education" : "Formación académica"}</h2>
-        <SwipeRow className={styles.pair} label={en ? "Education" : "Formación académica"} labels={education.map(item => item.title)}>
-          {education.map(item => <article className={styles.entry} key={item.title}>
-            <p className="eyebrow">{item.date}</p>
-            <h3>{item.title}</h3>
-            <p>{item.school}</p>
-            <p className={styles.note}>{item.note}</p>
-          </article>)}
-        </SwipeRow>
-      </section>
-
-      <section className={styles.section}>
-        <h2><SectionIcon name="work" />{en ? "Work experience" : "Experiencia profesional"}</h2>
-        <article className={styles.job}>
-          <div>
-            <p className="eyebrow">{en ? "June 2026 – present" : "Junio 2026 – actualidad"}</p>
-            <h3>Nuvola Studio</h3>
-            <p className={styles.role}>{en ? "Founder, web designer and developer" : "Fundadora, diseñadora y desarrolladora web"}</p>
-            <a href={links.contact}>{en ? "Get in touch" : "Escribime"} <span aria-hidden="true">↗</span></a>
-          </div>
-          <div>
-            <p>{en
-              ? "I work with businesses to design new websites and improve existing ones. I plan the navigation, design the interface and connect it to the data behind it. Then I test each step on phones, tablets and computers."
-              : "Trabajo con negocios y emprendimientos que quieren crear o renovar su sitio. Organizo el contenido, diseño las pantallas y las conecto con la base de datos. Después pruebo cada recorrido en celular, tableta y computadora."}</p>
-            <ul aria-label={en ? "Design and development skills" : "Diseño y desarrollo"}>
-              {["Figma", "JavaScript", "Next.js", "PostgreSQL", "Firebase"].map(skill => <li key={skill}>{skill}</li>)}
-            </ul>
-          </div>
-        </article>
-      </section>
-
-      <section className={styles.section} id="trabajo">
-        <h2><SectionIcon name="code" />{en ? "Projects and awards" : "Proyectos y premios"}</h2>
+      <ProfileHistory locale={locale} entries={timeline} />
+      <Hackathons locale={locale} />
+      <section className={`wrap ${styles.work}`} id="trabajo">
+        <h2>{en ? "Selected work" : "Proyectos web"}<span>.</span></h2>
         <ProfileHighlights locale={locale} />
+        <a className={styles.contact} href={links.contact}>{en ? "Get in touch" : "Contactar al estudio"} <span aria-hidden="true">↗</span></a>
       </section>
     </main>
     <Footer locale={locale} />
-  </div>;
+  </>;
 }

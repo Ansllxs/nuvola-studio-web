@@ -1,43 +1,22 @@
 .carousel {
-  --accent: #d0baff;
-  --ease: cubic-bezier(.2,.76,.18,1);
+  --gap: clamp(1.8rem, 3.5vw, 3rem);
   position: relative;
-  margin-top: 1.4rem;
+  margin-top: var(--gap);
 }
-.carousel:focus-visible { outline-color: var(--lime); }
+.carousel:focus-visible { outline-color: var(--violet); }
 .carousel button {
   display: grid;
   place-items: center;
   cursor: pointer;
   border: 0;
-  border-radius: 999px;
+  border-radius: 50%;
   padding: 0;
-  background: #ffffff0e;
+  background: #1919190d;
   color: inherit;
 }
-.switcher {
-  width: fit-content;
-  display: flex;
-  padding: .25rem;
-  gap: .2rem;
-  margin-bottom: 1.4rem;
-  background: var(--surface);
-  border-radius: 2rem;
-}
-.switcher button {
-  font-size: clamp(.8rem, 2vw, .95rem);
-  padding: .55rem clamp(.7rem, 2.3vw, 1.35rem);
-  min-height: 44px;
-  background: transparent;
-  font-weight: 600;
-}
-.switcher button:hover { color: var(--lime); }
-.switcher button[aria-pressed="true"] { color: var(--ink); background: var(--cream); }
 .stage {
   display: grid;
   overflow: clip;
-  border-radius: var(--radius);
-  background: var(--surface);
   touch-action: pan-y pinch-zoom;
 }
 .slide {
@@ -45,26 +24,23 @@
   grid-area: 1 / 1;
   min-width: 0;
   display: grid;
-  grid-template-columns: 46% 54%;
-  background: var(--surface);
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 6%;
+  background: var(--cream);
   visibility: hidden;
   opacity: 0;
 }
 .slide[data-theme="coeli"] { --paper: var(--pink); }
 .slide[data-theme="morpho"] { --paper: var(--yellow); }
-.slide[data-theme="Kumo"] { --paper: var(--accent); }
-.slide[data-theme="Spectra"] { --paper: var(--orange); }
 .slide[data-active="true"] { visibility: visible; opacity: 1; z-index: 1; }
-.copy {
-  min-width: 0;
-  padding: clamp(1.5rem, 4.1vw, 3.65rem);
-  align-self: center;
-}
-.copy h3 { font-size: clamp(2.1rem, 3.75vw, 3.5rem); line-height: 1.04; letter-spacing: -.055em; }
-.copy h3 + p { color: var(--muted); margin-top: 1.2rem; }
-.copy p:first-child { color: var(--paper); margin-bottom: 1rem; }
+.copy { min-width: 0; align-self: center; padding-block: .6rem; }
+.copy h3 { font-size: clamp(2.1rem, 3.75vw, 3.5rem); line-height: 1.04; letter-spacing: -.043em; }
+.copy p { margin-top: 1.2rem; font-size: clamp(1rem, 1.35vw, 1.14rem); text-wrap: pretty; }
 .copy a { margin-top: 1.8rem; }
+.copy a:focus-visible { outline-color: var(--violet); }
 .visual {
+  grid-area: 1 / 1;
+  padding-block: 12%;
   position: relative;
   overflow: hidden;
   display: grid;
@@ -98,70 +74,52 @@
   border-radius: 16% / 8%;
   outline: 3px solid #29292b;
 }
-.medal {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: min(60%, 17rem);
-  margin-block: 1.2rem;
-  color: var(--ink);
-  container-type: inline-size;
-}
-.medal svg { display: block; width: 100%; }
-.medal strong { position: absolute; font-size: 14cqw; letter-spacing: -.065em; font-weight: 700; }
 .controls {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: .85rem;
-  margin-top: 1.25rem;
-  position: relative;
+  gap: .8rem;
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + var(--gap) + clamp(0px, 3vw - 23px, 21px));
 }
 .controls button { height: 46px; width: 46px; font-size: 1.5rem; }
-.controls button:hover { background-color: var(--lime); color: var(--ink); }
-.counter { font: .8rem/1.5 var(--mono); }
-.play { position: absolute; right: 0; }
+.controls button:hover { background-color: var(--lime); }
+.counter { font: .85rem/1.5 var(--mono); }
+.controls .play { background: var(--ink); color: var(--cream); }
+.controls .play:hover { background: var(--violet); }
 .progress {
   position: absolute;
   bottom: 0;
-  left: calc(50% - 1.8rem);
+  left: calc(46px + .8rem);
   height: 2px;
-  width: 3.6rem;
-  background-color: var(--lime);
+  width: 7ch;
+  font: .85rem/1.5 var(--mono);
+  background-color: var(--violet);
   transform-origin: left;
 }
-@media (min-width: 970px) {
-  .switcher { position: absolute; right: 0; bottom: calc(100% + 1.4rem); margin-bottom: 0; }
-}
 @media (max-width: 760px) {
-  .slide { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
-  .visual { grid-row: 1; width: 100%; aspect-ratio: 1.55; }
-  .copy { align-self: start; padding: clamp(1.35rem, 5vw, 2rem); }
-  .copy h3 + p { margin-top: .85rem; }
+  .carousel { margin-top: 1rem; }
+  .controls { position: relative; bottom: auto; margin-bottom: 1.2rem; }
+  .play { margin-left: auto; }
+  .slide { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 1.5rem; }
+  .copy { align-self: start; padding: 0 0 .6rem .5rem; }
+  .copy p { margin-top: .85rem; }
   .copy a { margin-top: 1.25rem; }
-  .medal { width: 53%; margin: 0; }
-  .devices { width: 77%; }
   .desktop { border-radius: .35rem; }
   .phone { outline-width: 2px; }
-}
-@media (max-width: 400px) {
-  .switcher button { font-size: .78rem; padding-inline: .55rem; }
-  .controls { justify-content: start; }
-  .progress { left: calc(46px + .85rem); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .carousel button { transition: background-color .35s, color .35s; }
   .progress { animation: progress var(--interval) linear both; }
   .slide { transition: opacity .4s, visibility .4s; }
   .slide[data-active="true"] { transition: opacity .48s; }
-  .slide[data-active="true"] .copy > * { animation: textIn .65s var(--ease) both; }
+  .slide[data-active="true"] .copy > * { animation: textIn .65s var(--snap) both; }
   .slide[data-active="true"] .copy > :nth-child(2) { animation-delay: .08s; }
   .slide[data-active="true"] .copy > :nth-child(3) { animation-delay: .14s; }
-  .slide[data-active="true"] .visual { animation: unfold .68s var(--ease) both; }
-  .slide[data-active="true"] .desktop { animation: screenIn .85s .04s var(--ease) both; }
-  .slide[data-active="true"] .phone { animation: phoneIn .88s .16s var(--ease) both; }
-  .slide[data-active="true"] .medal svg { animation: spinIn 1.1s var(--ease) both; }
-  .devices { transition: transform .65s var(--ease); }
+  .slide[data-active="true"] .visual { animation: unfold .68s var(--snap) both; }
+  .slide[data-active="true"] .desktop { animation: screenIn .85s .04s var(--snap) both; }
+  .slide[data-active="true"] .phone { animation: phoneIn .88s .16s var(--snap) both; }
+  .devices { transition: transform .65s var(--snap); }
   .visual:hover .devices { transform: translateY(-2%) scale(1.035); }
   @supports (animation-timeline: view()) {
     .stage { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 48%; }
@@ -172,5 +130,4 @@
 @keyframes unfold { from { transform: translateX(calc(18% * var(--direction))); opacity: .2; } }
 @keyframes screenIn { from { transform: translateX(calc(55% * var(--direction))) scale(.88); } }
 @keyframes phoneIn { from { transform: translate(0, 42%) rotate(6deg); opacity: 0; } }
-@keyframes spinIn { from { transform: rotate(-65deg) scale(.72); } }
 @keyframes rise { from { transform: translateY(2rem) scale(.97); opacity: .4; } }
