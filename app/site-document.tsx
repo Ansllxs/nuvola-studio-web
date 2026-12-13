@@ -15,7 +15,7 @@ export function siteMetadata(locale: Locale): Metadata {
 }
 
 export default function SiteDocument({ children, locale }: { children: ReactNode; locale: Locale }) {
-  return <html lang={locale === "es" ? "es-CR" : "en"}>
+  return <html lang={locale === "es" ? "es-CR" : "en"} data-scroll-behavior="smooth">
     <body><RouteCurtain><SiteProvider locale={locale}>{children}</SiteProvider></RouteCurtain></body>
   </html>;
 }

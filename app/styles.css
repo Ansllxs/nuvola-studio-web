@@ -15,7 +15,9 @@
   --gutter: clamp(1.1rem, 4vw, 3.25rem);
 }
 * { box-sizing: border-box; }
-html:has(:target) { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
 body { margin: 0; background: var(--cream); color: var(--ink); font-family: "Avenir Next", system-ui, sans-serif; }
 body, button, input, select, textarea { font-size: 1rem; }
 button, input, select, textarea { font-family: inherit; }

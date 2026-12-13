@@ -2,12 +2,14 @@
 
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import useSmoothScroll from "./use-smooth-scroll";
 
 type Phase = "off" | "down" | "up";
 
 export default function RouteCurtain({ children }: { children: ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
+  useSmoothScroll(pathname);
   const [phase, setPhase] = useState<Phase>("off");
   const reduced = useRef(false);
   const pending = useRef<string | null>(null);
@@ -76,7 +78,7 @@ export default function RouteCurtain({ children }: { children: ReactNode }) {
       event.preventDefault();
       if (url.pathname === location.pathname) {
         if (next !== here) router.push(next, { scroll: false });
-        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+        window.scrollTo({ top: 0, left: 0, behavior: reduced.current ? "instant" : "smooth" });
         return;
       }
       if (reduced.current) {
