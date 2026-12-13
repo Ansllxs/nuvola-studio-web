@@ -120,9 +120,9 @@ export default function ProjectShowcase({ startCompact = false }: { startCompact
     </div>
     <div className="showcase-caption">
       <div aria-live={playing ? "off" : "polite"} aria-atomic="true">
-        <p className="eyebrow">0{index + 1} / 0{projects.length} · {project.kind}</p>
+        <p className="eyebrow">0{index + 1} / 0{projects.length}</p>
         <h2>{project.name}</h2>
-        <p>{compact ? project.compactLabel : project.description}</p>
+        <p>{project.description}</p>
       </div>
       <Link className="button dark" href={routes[locale].projects + project.slug + "/"}>{en ? "View case study" : "Ver el caso"} <span className="sr-only">{project.name}</span><span aria-hidden="true">↗</span></Link>
     </div>

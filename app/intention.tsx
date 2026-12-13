@@ -29,7 +29,6 @@ export default function Intention({ locale }: { locale: Locale }) {
             </div>
           </div>
           <div className="intention-copy">
-            <p className="eyebrow">{project.kind}</p>
             <h3>{project.name}</h3>
             <p>{project.description}</p>
             <Link className="button dark intention-case" href={routes[locale].projects + project.slug + "/"}>{en ? "View case study" : "Ver el caso"} <span className="sr-only">{project.name}</span><span aria-hidden="true">↗</span></Link>

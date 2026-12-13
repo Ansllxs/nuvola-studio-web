@@ -48,45 +48,48 @@ const englishServices: typeof services = [
 ];
 export const servicesFor = (locale: Locale) => locale === "en" ? englishServices : services;
 
-type ProjectCopy = Pick<(typeof projects)[number], "category" | "service" | "status" | "walkTitle" | "description" | "detail" | "compactLabel"> & {
+type ProjectCopy = Pick<(typeof projects)[number], "description" | "story" | "storyTitle" | "detail" | "galleryTitle" | "compactLabel"> & {
   screens: [string, string][];
 };
 const projectCopy: Record<string, ProjectCopy> = {
   bioenergy: {
-    category: "Web design", service: "Design", status: "Approved mockups",
-    walkTitle: "From the homepage to case studies",
-    description: "A website concept that introduces Bioenergy’s energy solutions and puts its projects in context.",
-    detail: "The homepage groups solutions by type and leads visitors to the company story and case studies. The gallery shows the approved designs.",
-    compactLabel: "Mobile homepage",
+    description: "We designed a site that shows how Bioenergy brings solar power to homes and businesses across Costa Rica.",
+    story: "A produce shop in Nicoya and a home in Atenas have something in common. The same team installed solar panels on both roofs. Bioenergy designs and installs solar power systems across Costa Rica, reaching even remote communities.",
+    storyTitle: "The story behind each rooftop",
+    detail: "We put Bioenergy’s installations at the heart of the site. Each entry in the gallery pairs a photo of the property with its location and system specifications. Someone considering solar power can start with a project that looks like their own.",
+    galleryTitle: "Bioenergy at work",
+    compactLabel: "Mobile homepage with a link to request a solar quote",
     screens: [
-      ["Homepage", "The homepage groups the company’s offerings by type of solution."],
-      ["About", "Visitors can go from the homepage to the company story."],
-      ["Case studies", "The journey ends with the company’s projects, shown here in the approved designs."],
+      ["Solar power", "Visitors can explore the systems on offer or request an assessment for their property right from the homepage."],
+      ["The team", "Bioenergy shares its history in Costa Rica and explains how it pairs solar panels with batteries to store energy."],
+      ["Installations", "Photos show where the panels sit on each property and how much space they take up."],
     ],
   },
   coeli: {
-    category: "Web development", service: "Development", status: "Online booking",
-    walkTitle: "From the homepage to an appointment",
-    description: "A barbershop website where visitors can get to know the team and start booking from the homepage.",
-    detail: "The booking flow guides visitors through choosing a service, finding a date and time, and confirming their details.",
-    compactLabel: "Mobile booking flow",
+    description: "We built COELI’s website so you can get a feel for the barbershop, choose a cut and book with your barber.",
+    story: "At COELI, haircuts, beard trims and brow shaping are all part of the same ritual. Each client decides whether to drop in for a touch-up or settle in for the full experience.",
+    storyTitle: "Before you take a seat",
+    detail: "We built a booking system that shows how much each option costs and how long it takes. Regulars can book straight from the homepage. First-time visitors can take a look around the shop and browse the barbers’ work before they decide.",
+    galleryTitle: "An appointment at COELI",
+    compactLabel: "Haircut and beard options with a booking button on mobile",
     screens: [
-      ["Homepage", "Visitors can learn about the barbershop and start a booking from the same page."],
-      ["Service selection", "The first step is choosing a service."],
-      ["Date and time", "Visitors then choose an available time."],
-      ["Confirmation", "The final step lets visitors review their details."],
+      ["The barbershop", "The homepage pairs COELI’s signature black and gold with a photo of the barber at work."],
+      ["Your cut", "Compare prices and appointment lengths, and see what each combination includes."],
+      ["Your schedule", "Pick a day and choose an available time that works for you."],
+      ["Your appointment", "Check your barber, time and price on one screen before confirming."],
     ],
   },
   morpho: {
-    category: "Web design", service: "Design", status: "Prototype",
-    walkTitle: "From the homepage to a tour",
-    description: "A web prototype for exploring tours and filtering experiences by activity.",
-    detail: "The homepage introduces the destination and leads into a tour catalog. Visitors can narrow the selection by the kind of activity they’re looking for.",
-    compactLabel: "Mobile homepage",
+    description: "We designed Morpho’s website to help visitors to La Fortuna choose tours and plan their trip.",
+    story: "Some visitors come to La Fortuna to paddle across Lake Arenal. Others want to walk among the treetops. Morpho Adventures brings those experiences together and helps travelers plan an itinerary, from what to do to where to stay.",
+    storyTitle: "La Fortuna at your own pace",
+    detail: "We designed the site for travelers who are still getting to know the area. The homepage gives you a glimpse of the landscape and the catalog lets you explore by activity. Find a tour you like and you can message Morpho on WhatsApp to book it.",
+    galleryTitle: "A day of adventure",
+    compactLabel: "La Fortuna homepage with a link to explore tours on mobile",
     screens: [
-      ["Prototype homepage", "The homepage introduces the destination and leads to the tour catalog."],
-      ["Tour catalog", "Visitors can browse the experiences offered in the prototype."],
-      ["Activity filter", "A filter narrows the results by type of activity."],
+      ["La Fortuna", "The volcano, wildlife and rivers give you a first look at the region."],
+      ["Trails and bridges", "Compare a hike to Río Celeste with a walk across the hanging bridges."],
+      ["On the river", "Filter by water adventures to find the river float, its price and what to bring."],
     ],
   },
 };
@@ -94,7 +97,7 @@ const projectCopy: Record<string, ProjectCopy> = {
 const englishProjects = projects.map(project => {
   const { screens, ...copy } = projectCopy[project.slug];
   return {
-    ...project, ...copy, kind: copy.category + " · " + copy.status,
+    ...project, ...copy,
     gallery: project.gallery.map((item, index) => ({ ...item, label: screens[index][0], note: screens[index][1] })),
   };
 });

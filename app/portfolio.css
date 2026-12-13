@@ -29,7 +29,6 @@
 }
 .motion-num { font: 700 .95rem/1 var(--mono); letter-spacing: -.04em; transition: transform .55s var(--ease); }
 .motion-name { display: block; font-size: clamp(1.65rem, 2.8vw, 2.85rem); font-weight: 700; letter-spacing: -.05em; line-height: 1.05; transition: transform .6s var(--ease); }
-.motion-kind { display: block; margin-top: .35rem; font: .68rem/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; opacity: .72; }
 .motion-shot { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: color-mix(in srgb, currentColor 8%, transparent); clip-path: inset(0); }
 .motion-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; filter: none; }
 .motion-row.is-hot .motion-num { transform: translateY(-.2em) scale(1.12); }
@@ -45,7 +44,7 @@
 .motion-copy h2 { font-size: clamp(2.3rem, 4.4vw, 4rem); line-height: 1.04; letter-spacing: -.05em; margin-bottom: .7rem; }
 .motion-copy h2 span { display: block; padding-block: .04em .08em; color: inherit; overflow: visible; }
 .motion-copy h2 b { display: block; font-weight: inherit; }
-.motion-copy > p:not(.eyebrow):not(.motion-count) { max-width: 38ch; margin: .7rem 0 1.2rem; }
+.motion-copy > p:not(.motion-count) { max-width: 38ch; margin: .7rem 0 1.2rem; }
 .motion-devices { position: relative; min-height: 0; display: grid; place-items: center; }
 /* One shared row keeps both frames at their intrinsic height, even on narrow screens. */
 .device-pair {
@@ -157,7 +156,7 @@
   .motion-copy h2 b { animation: motion-line .72s var(--ease, cubic-bezier(.16, 1, .3, 1)) both; }
   .motion-copy h2 span:nth-child(2) b { animation-delay: .08s; }
   .motion-copy h2 span:nth-child(3) b { animation-delay: .16s; }
-  .motion-copy > .eyebrow, .motion-copy > p, .motion-copy > .button { animation: motion-rise .7s .2s var(--ease, cubic-bezier(.16, 1, .3, 1)) both; }
+  .motion-copy > p, .motion-copy > .button { animation: motion-rise .7s .2s var(--ease, cubic-bezier(.16, 1, .3, 1)) both; }
   .device-phone { animation: motion-phone .8s .32s var(--ease, cubic-bezier(.16, 1, .3, 1)) both; }
   .motion-stage.is-swapping .motion-flight img { animation: motion-wipe .72s cubic-bezier(.77, 0, .18, 1) both; }
   .motion-stage.is-leaving .motion-copy { opacity: 0; transition: opacity .22s; }

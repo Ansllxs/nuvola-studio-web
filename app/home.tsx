@@ -77,7 +77,7 @@ export default function Home({ locale }: { locale: Locale }) {
           <div className="folio-frame">
             <div className="section-heading wrap">
               <div><p className="eyebrow">{en ? "Portfolio" : "Portafolio"}</p><h2 id="work-title">{en ? "Projects" : "Proyectos"}<span>.</span></h2></div>
-              <p>{en ? "Every project starts with a question. What do visitors need to do when they reach your site?" : "Del diseño al navegador, cada proyecto empieza por entender qué necesita hacer la gente al entrar."}</p>
+              <p>{en ? "Solar power, a barbershop and tours in La Fortuna. Meet the brands behind our work." : "Energía solar, una barbería y tours en La Fortuna. Conocé las marcas detrás de cada sitio."}</p>
             </div>
             <div className="folio-sheet folio-lime" aria-hidden="true">
               <span className="wrap">Better code.</span>

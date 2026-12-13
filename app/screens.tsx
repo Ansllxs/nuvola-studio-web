@@ -16,8 +16,8 @@ export function ProjectsPage({ locale }: Props) {
   return <><Header /><main id="contenido" className="inner-page projects-page" tabIndex={-1}>
     <div className="wrap inner-heading">
       <p className="eyebrow">{en ? "Selected work" : "Proyectos seleccionados"}</p>
-      <h1 id="intention-title">{en ? "Made with intention" : "Diseñados con intención"}<span>.</span></h1>
-      <p>{en ? "Explore the projects and open a case study to see the design and development decisions behind it." : "Recorré los proyectos de Nuvola Studio y abrí cada caso para conocer las decisiones de diseño y desarrollo."}</p>
+      <h1 id="intention-title">{en ? "The brands behind the work" : "Las marcas detrás de los sitios"}<span>.</span></h1>
+      <p>{en ? "Get to know each brand and see how we brought its work to the web." : "Conocé qué hace cada marca y cómo llevamos su trabajo a la web."}</p>
     </div>
     <Intention locale={locale} />
   </main><Footer /></>;

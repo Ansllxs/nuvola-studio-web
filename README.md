@@ -39,9 +39,9 @@ El selector del menú cambia de idioma en la misma página. El español usa las 
 - `app/home.tsx` contiene la portada y sus secciones. `app/language.ts` define las rutas equivalentes.
 - Cada paquete muestra «Por cotización» con `price: null`. Para mostrar un monto preliminar, usá por ejemplo `price: { amount: 250000, currency: "CRC", draft: true }`. El monto del ejemplo es ilustrativo.
 - El formulario prepara el mensaje en el idioma elegido. WhatsApp recibe el texto en el enlace. Instagram y Messenger abren el chat y ofrecen el mensaje para pegar. Si el navegador bloquea el portapapeles, la persona puede copiarlo manualmente. El envío se confirma en cada aplicación.
-- Las galerías conservan los mockups de Bioenergy, las capturas de COELI y el prototipo de Morpho. En COELI, la portada va arriba y las tres capturas del flujo de reservas se muestran juntas.
+- Cada proyecto presenta la marca y el sitio realizado. Usá `description` para las tarjetas, el carrusel y los buscadores, `story` para la historia de la marca y `storyTitle` y `detail` para contar el trabajo de Nuvola. Cada captura tiene un título, una nota y un encuadre opcional (`crop`).
 - El carrusel de Inicio avanza cada tres segundos. Se pausa con el control manual, al navegar con teclado, cuando sale de pantalla o al ocultar la pestaña. Respeta la preferencia de movimiento reducido.
-- `app/swipe-row.tsx` permite recorrer proyectos, capturas, funciones, servicios y paquetes con gestos, botones o teclado hasta los 800 px. En pantallas más anchas conserva las columnas.
+- `app/swipe-row.tsx` permite recorrer proyectos, capturas, servicios y paquetes con gestos, botones o teclado hasta los 800 px. En pantallas más anchas conserva las columnas.
 - `app/styles.css` contiene los colores y el movimiento. Al entrar a otra página o recargar, el menú arranca extendido. Se contrae al bajar.
 
 ## Referencias

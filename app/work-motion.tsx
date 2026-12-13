@@ -168,7 +168,6 @@ export default function WorkMotion() {
           <span className="motion-num">0{index + 1}</span>
           <span className="motion-id">
             <span className="motion-name">{item.name}</span>
-            <span className="motion-kind">{item.kind}</span>
           </span>
           <span className="motion-shot" data-shot={item.slug} ref={(node) => { shots.current[item.slug] = node; }}>
             <img src={item.preview ?? item.cover} alt="" {...item.previewSize} />
@@ -186,7 +185,6 @@ export default function WorkMotion() {
           </div>
           <p className="motion-count">0{projects.findIndex((item) => item.slug === project.slug) + 1} / 0{projects.length}</p>
           <h2 id="motion-case-title" key={project.slug}>{project.name.split(" ").map((word) => <span key={word}><b>{word}</b></span>)}</h2>
-          <p className="eyebrow">{project.kind}</p>
           <p>{project.description}</p>
           <Link className="button dark" href={`/proyectos/${project.slug}/`}>Ver el caso <span className="sr-only">{project.name}</span><span aria-hidden="true">↗</span></Link>
         </div>

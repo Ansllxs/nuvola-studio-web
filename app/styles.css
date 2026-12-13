@@ -194,7 +194,6 @@ h3 { font-size: clamp(1.5rem, 2.6vw, 2.65rem); line-height: 1.02; letter-spacing
 .case-hero { padding-block: clamp(1.4rem, 3vw, 2.4rem) clamp(2.2rem, 4vw, 3.4rem); }
 .case-hero .back { display: inline-block; margin-bottom: 1.25rem; }
 .case-hero h1 { font-size: clamp(2.7rem, 6vw, 5.2rem); margin-block: .2rem .9rem; }
-.case-description { font-size: 1.2rem; max-width: 48ch; }
 .case-made { max-width: 46ch; margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
 .case-made .eyebrow { margin-bottom: .55rem; }
 .case-body h2 { font-size: clamp(2rem, 4vw, 3.4rem); }
@@ -587,10 +586,9 @@ html:has(dialog[open]) { overflow: hidden; }
   .intention-piece .intention-phone img { border-radius: 10%; }
   .swipe-row .intention-copy { justify-content: flex-start; }
   .swipe-row .intention-case { margin-top: auto; }
-  .swipe-row .intention-copy > p:not(.eyebrow) { margin-bottom: .75rem; }
+  .swipe-row .intention-copy > p { margin-bottom: .75rem; }
   .swipe-row .intention-stage { padding-block: 2.4rem 1rem; }
   .swipe-row .intention-cluster { padding-bottom: clamp(1.25rem, 7vw, 3rem); }
-  .swipe-row .intention-piece[data-tone="coeli"] { color: var(--ink); }
 
   .swipe-row .service-card summary { grid-template-columns: 2.25rem minmax(0,1fr) auto; overflow-wrap: anywhere; }
   .swipe-row .service-mark { width: 2rem; }
