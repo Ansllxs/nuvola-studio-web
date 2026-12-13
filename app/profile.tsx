@@ -1,6 +1,6 @@
 import { Footer, Header } from "./chrome";
 import { routes, type Locale } from "./language";
-import { projectsFor } from "./localized-content";
+import ProfileHighlights from "./profile-highlights";
 import { ChannelMark } from "./marks";
 import SwipeRow from "./swipe-row";
 import styles from "./profile.module.css";
@@ -66,27 +66,18 @@ function SectionIcon({ name }: { name: "work" | "school" | "code" }) {
 export default function Profile({ locale }: { locale: Locale }) {
   const en = locale === "en";
   const links = routes[locale];
-  const projects = projectsFor(locale);
   const education = [
-    { date: en ? "2025 – present" : "2025 – actualidad", title: en ? "Computer Engineering" : "Ingeniería en Computación", school: "Tecnológico de Costa Rica · Cartago" },
-    { date: "2022 – 2024", title: en ? "Technical Diploma in Cybersecurity" : "Técnico Medio en Ciberseguridad", school: "Colegio Técnico Profesional de Hojancha" },
-  ];
-  const experience = [
     {
-      date: en ? "June 2026 – present" : "Junio 2026 – actualidad",
-      title: "Nuvola Studio",
-      role: en ? "Founder, web designer and developer" : "Fundadora, diseñadora y desarrolladora web",
-      story: en
-        ? "I work with businesses to decide what belongs on each page, sketch out the screens in Figma and build the site. For COELI, that meant connecting the list of services to a booking calendar."
-        : "Trabajo con cada negocio para ordenar su contenido, diseñar las pantallas en Figma y programar el sitio. En COELI, por ejemplo, conecté el menú de servicios de la barbería con su agenda de citas.",
+      date: en ? "2025 – present" : "2025 – actualidad",
+      title: en ? "Computer Engineering" : "Ingeniería en Computación",
+      school: "Tecnológico de Costa Rica (TEC) · Cartago",
+      note: en ? "Expected graduation in 2029" : "Graduación prevista para 2029",
     },
     {
-      date: en ? "November 2025 · Buenos Aires" : "Noviembre 2025 · Buenos Aires",
-      title: "Spectra",
-      role: en ? "Frontend developer · Stellar Hack+" : "Desarrolladora frontend · Stellar Hack+",
-      story: en
-        ? "At Stellar Hack+ in Argentina, our team won a prize for Spectra. I designed and built the interface so people could verify their identity once and reuse that verification with different providers on Stellar."
-        : "Mi equipo ganó un premio en Stellar Hack+ en Argentina con Spectra. Diseñé y desarrollé la interfaz para que cada persona pudiera verificar su identidad una sola vez y reutilizar esa verificación con distintos proveedores de la red Stellar.",
+      date: "2022 – 2024",
+      title: en ? "Cybersecurity" : "Ciberseguridad",
+      school: "Colegio Técnico Profesional de Hojancha",
+      note: en ? "Technical diploma earned in 2024" : "Título de Técnico Medio obtenido en 2024",
     },
   ];
 
@@ -103,14 +94,20 @@ export default function Profile({ locale }: { locale: Locale }) {
             alt={en ? "Illustrated portrait of Angie Alpízar" : "Retrato ilustrado de Angie Alpízar"} />
         </div>
         <div className={styles.bio}>
-          <p className={`eyebrow ${styles.location}`}>Cartago, Costa Rica</p>
-          <h1>Angie Alpízar<span>.</span></h1>
-          <p className={styles.role}>{en ? "Founder of Nuvola Studio" : "Fundadora de Nuvola Studio"}</p>
+          <p className={`eyebrow ${styles.location}`}>{en ? "Web design" : "Diseño web"} · Frontend · Web3</p>
+          <h1>{en ? "Hi, I’m" : "Hola, soy"} <span>Angie Alpízar.</span></h1>
+          <p className={styles.role}>{en ? "Founder of Nuvola Studio" : "Fundadora de Nuvola Studio"} · Cartago, Costa Rica</p>
           <p>{en
-            ? "I study Computer Engineering at TEC. At Nuvola, I design and build websites around the things people come to do, from finding a tour in La Fortuna to booking a haircut."
-            : "Estudio Ingeniería en Computación en el TEC. En Nuvola diseño y desarrollo sitios web pensando en lo que venís a hacer, desde encontrar un tour en La Fortuna hasta reservar un corte de pelo."}</p>
+            ? "I study Computer Engineering at TEC and run Nuvola Studio. I take websites from the first sketch in Figma to the code behind each interaction. I’ve also been part of award-winning teams at Stellar and Solana hackathons."
+            : "Estudio Ingeniería en Computación en el TEC y dirijo Nuvola Studio. Diseño y desarrollo sitios web, desde el primer boceto en Figma hasta el código detrás de cada interacción. También he formado parte de equipos premiados en hackathons de Stellar y Solana."}</p>
           <div className={styles.actions}>
-            <a className="button lime" href={links.contact}>{en ? "Get in touch" : "Escribime"} <span aria-hidden="true">↗</span></a>
+            <a className="button lime" href="/Angie-Alpizar-CV.pdf" download="Angie-Alpizar-CV.pdf" hrefLang="es" type="application/pdf"
+              aria-label={en ? "Download CV in Spanish (PDF)" : "Descargar CV en español (PDF)"}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />
+              </svg>
+              {en ? "Download CV" : "Descargar CV"}
+            </a>
             <ul className={styles.socials} aria-label={en ? "Personal profiles" : "Redes personales"}>
               {profiles.map(({ name, href, mark }) => <li key={name}>
                 <a href={href} target="_blank" rel="noopener noreferrer" aria-label={name} title={name}>{mark}</a>
@@ -121,36 +118,40 @@ export default function Profile({ locale }: { locale: Locale }) {
       </div>
 
       <section className={styles.section}>
-        <h2><SectionIcon name="work" />{en ? "Experience" : "Trayectoria"}</h2>
-        <SwipeRow className={styles.pair} label={en ? "Experience" : "Trayectoria"} labels={experience.map(item => item.title)}>
-          {experience.map(item => <article className={styles.entry} key={item.title}>
+        <h2><SectionIcon name="school" />{en ? "Education" : "Formación académica"}</h2>
+        <SwipeRow className={styles.pair} label={en ? "Education" : "Formación académica"} labels={education.map(item => item.title)}>
+          {education.map(item => <article className={styles.entry} key={item.title}>
             <p className="eyebrow">{item.date}</p>
             <h3>{item.title}</h3>
-            <p className={styles.role}>{item.role}</p>
-            <p>{item.story}</p>
+            <p>{item.school}</p>
+            <p className={styles.note}>{item.note}</p>
           </article>)}
         </SwipeRow>
       </section>
 
       <section className={styles.section}>
-        <h2><SectionIcon name="school" />{en ? "Education" : "Formación"}</h2>
-        <SwipeRow className={styles.pair} label={en ? "Education" : "Formación"} labels={education.map(item => item.title)}>
-          {education.map(item => <article className={styles.entry} key={item.title}>
-            <p className="eyebrow">{item.date}</p>
-            <h3>{item.title}</h3>
-            <p>{item.school}</p>
-          </article>)}
-        </SwipeRow>
+        <h2><SectionIcon name="work" />{en ? "Work experience" : "Experiencia profesional"}</h2>
+        <article className={styles.job}>
+          <div>
+            <p className="eyebrow">{en ? "June 2026 – present" : "Junio 2026 – actualidad"}</p>
+            <h3>Nuvola Studio</h3>
+            <p className={styles.role}>{en ? "Founder, web designer and developer" : "Fundadora, diseñadora y desarrolladora web"}</p>
+            <a href={links.contact}>{en ? "Get in touch" : "Escribime"} <span aria-hidden="true">↗</span></a>
+          </div>
+          <div>
+            <p>{en
+              ? "I work with businesses to design new websites and improve existing ones. I plan the navigation, design the interface and connect it to the data behind it. Then I test each step on phones, tablets and computers."
+              : "Trabajo con negocios y emprendimientos que quieren crear o renovar su sitio. Organizo el contenido, diseño las pantallas y las conecto con la base de datos. Después pruebo cada recorrido en celular, tableta y computadora."}</p>
+            <ul aria-label={en ? "Design and development skills" : "Diseño y desarrollo"}>
+              {["Figma", "JavaScript", "Next.js", "PostgreSQL", "Firebase"].map(skill => <li key={skill}>{skill}</li>)}
+            </ul>
+          </div>
+        </article>
       </section>
 
       <section className={styles.section} id="trabajo">
-        <h2><SectionIcon name="code" />{en ? "Selected work" : "Mis proyectos"}</h2>
-        <SwipeRow className={styles.projects} label={en ? "My projects" : "Mis proyectos"} labels={projects.map(item => item.name)}>
-          {projects.map(project => <a className={styles.case} key={project.slug} href={links.projects + project.slug + "/"}>
-            <div><img src={project.preview} {...project.previewSize} alt="" loading="lazy" /></div>
-            <h3>{project.name}<span aria-hidden="true">↗</span></h3>
-          </a>)}
-        </SwipeRow>
+        <h2><SectionIcon name="code" />{en ? "Projects and awards" : "Proyectos y premios"}</h2>
+        <ProfileHighlights locale={locale} />
       </section>
     </main>
     <Footer locale={locale} />
