@@ -330,7 +330,9 @@ html:has(dialog[open]) { overflow: hidden; }
 .studio-poster div:nth-child(3) { width: 16%; right: 0; bottom: 0; background: var(--orange); }
 .studio-copy h2 { font-size: clamp(3rem, 6vw, 6.2rem); margin-block: .6rem 1.2rem; }
 .studio-copy p:not(.eyebrow) { max-width: 54ch; margin-bottom: .9rem; }
-.studio-copy .button { margin-top: .4rem; }
+.studio-actions { display: flex; align-items: center; gap: .65rem 1.5rem; flex-wrap: wrap; padding-top: .45rem; }
+.studio-actions > a:not(.button) { padding-block: .7rem; font-weight: 600; text-underline-offset: .32em; }
+.studio:target { scroll-margin-top: 5rem; }
 .faq { padding-block: clamp(3.6rem, 7vw, 7rem); }
 .faq-list { display: grid; gap: .6rem; }
 .faq details { background: #eeebe3; padding-inline: 1.25rem; }

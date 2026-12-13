@@ -20,7 +20,7 @@ export function ProjectsPage({ locale }: Props) {
       <p>{en ? "Get to know each brand and see how we brought its work to the web." : "Conocé qué hace cada marca y cómo llevamos su trabajo a la web."}</p>
     </div>
     <Intention locale={locale} />
-  </main><Footer /></>;
+  </main><Footer locale={locale} /></>;
 }
 
 export function ServicesPage({ locale }: Props) {
@@ -44,18 +44,18 @@ export function ServicesPage({ locale }: Props) {
       <PackageOptions />
     </section>
     <Toolkit />
-  </main><Footer /></>;
+  </main><Footer locale={locale} /></>;
 }
 
 export function ContactPage({ locale }: Props) {
   return <><Header /><main id="contenido" className="inner-page contact-page" lang={locale} tabIndex={-1}>
     <Suspense fallback={null}><Contact dedicated /></Suspense>
-  </main><Footer /></>;
+  </main><Footer locale={locale} /></>;
 }
 
 export function CompactPage({ locale }: Props) {
   return <><Header /><main id="contenido" className="compact-page" tabIndex={-1}>
     <h1 className="sr-only">{locale === "en" ? "Mobile project previews" : "Vista compacta de proyectos"}</h1>
     <ProjectShowcase startCompact />
-  </main><Footer /></>;
+  </main><Footer locale={locale} /></>;
 }

@@ -1,8 +1,8 @@
 export type Locale = "es" | "en";
 
 export const routes = {
-  es: { home: "/", projects: "/proyectos/", services: "/servicios/", contact: "/contacto/", compact: "/proyectos/compacta/" },
-  en: { home: "/en/", projects: "/en/projects/", services: "/en/services/", contact: "/en/contact/", compact: "/en/projects/compact/" },
+  es: { home: "/", profile: "/sobre-mi/", projects: "/proyectos/", services: "/servicios/", contact: "/contacto/", compact: "/proyectos/compacta/" },
+  en: { home: "/en/", profile: "/en/about/", projects: "/en/projects/", services: "/en/services/", contact: "/en/contact/", compact: "/en/projects/compact/" },
 };
 
 export function switchLanguage(pathname: string, from: Locale) {

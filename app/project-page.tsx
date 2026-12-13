@@ -19,6 +19,6 @@ export function ProjectPage({ locale, slug }: { locale: Locale; slug: string }) 
     <main id="contenido" tabIndex={-1} className={`case-enter ${project.slug}`}>
       <CaseStudy project={project} locale={locale} />
     </main>
-    <Footer />
+    <Footer locale={locale} />
   </>;
 }

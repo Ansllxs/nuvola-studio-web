@@ -100,9 +100,12 @@ export default function Home({ locale }: { locale: Locale }) {
           <div className="studio-copy">
             <p className="eyebrow">{en ? "The studio" : "El estudio"}</p>
             <h2 className="kinetic-title"><span>{en ? "Design" : "Diseño"}</span> <span>{en ? "with" : "con"}</span> <span>{en ? "technical" : "criterio"}</span> <span>{en ? "insight" : "técnico"}</span><span>.</span></h2>
-            <p>{en ? "I’m Angie, the software engineer behind Nuvola Studio. I design and build websites, from the first screen people see to what happens when they click." : "Soy Angie, ingeniera de software y la persona detrás de Nuvola Studio. Trabajo el diseño y el desarrollo en el mismo proceso, desde lo que alguien ve en la primera pantalla hasta lo que pasa cuando hace clic."}</p>
-            <p>{en ? "We can start with an idea, improve an existing site or bring a task online, like requesting a quote, browsing a catalog or booking an appointment." : "Podemos partir de una idea, mejorar un sitio que ya existe o llevar al navegador una tarea como pedir una cotización, explorar un catálogo o reservar una cita."}</p>
-            <a className="button dark" href={links.services}>{en ? "Explore services" : "Conocé los servicios"} <span aria-hidden="true">↘</span></a>
+            <p>{en ? "I’m Angie, the founder of Nuvola Studio. I design and build websites in Costa Rica, from the first sketch to the final click." : "Soy Angie, fundadora de Nuvola Studio. Desde Costa Rica diseño y desarrollo sitios web, del primer boceto al último clic."}</p>
+            <p>{en ? "We can start with an idea, improve an existing site or bring a task online, like requesting a quote, browsing a catalog or booking an appointment." : "Podemos partir de una idea, mejorar tu sitio o llevar a la web algo que hoy hacés por aparte, como cotizar un servicio o agendar una cita."}</p>
+            <div className="studio-actions">
+              <a className="button dark" href={links.profile}>{en ? "More about me" : "Más sobre mí"} <span aria-hidden="true">↗</span></a>
+              <a href={links.services}>{en ? "Explore services" : "Conocé los servicios"} <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
         </div>
       </section>
@@ -155,6 +158,6 @@ export default function Home({ locale }: { locale: Locale }) {
 
       <Suspense fallback={null}><Contact /></Suspense>
     </main>
-    <Footer />
+    <Footer locale={locale} />
   </>;
 }
