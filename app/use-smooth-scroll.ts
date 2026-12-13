@@ -2,8 +2,9 @@
 
 import { useEffect } from "react";
 
-// Time-based damping keeps the same feel on 60 Hz and 120 Hz screens.
-const RESPONSE_MS = 105;
+// Scale wheel and trackpad travel separately from the time it takes to settle.
+const WHEEL_SCALE = 0.8;
+const RESPONSE_MS = 135;
 
 export default function useSmoothScroll(pathname: string) {
   useEffect(() => {
@@ -48,7 +49,7 @@ export default function useSmoothScroll(pathname: string) {
 
       const unit = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16
         : event.deltaMode === WheelEvent.DOM_DELTA_PAGE ? root.clientHeight : 1;
-      const delta = event.deltaY * unit;
+      const delta = event.deltaY * unit * WHEEL_SCALE;
       if (!frame || Math.abs(y - position) > 1) position = target = y;
       // Reversing direction should respond immediately, even during a long flick.
       if ((target - position) * delta < 0) target = position;
